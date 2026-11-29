@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T08:39:29+00:00",
+  "updated_at": "2026-11-29T08:41:29+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -215,7 +215,7 @@
       "title": "The ASIC Design Flow — And Which Stage Owns Timing Closure",
       "platform": "blog",
       "file": "content/out/asic-design-flow/blog.html",
-      "scheduled_at": "2026-12-01T00:00:00+05:30",
+      "scheduled_at": "2026-11-29T08:40:29+00:00",
       "status": "pending",
       "manual": false,
       "attempts": 0,
@@ -228,7 +228,7 @@
       "title": "The ASIC Design Flow — And Which Stage Owns Timing Closure",
       "platform": "telegram",
       "file": "content/out/asic-design-flow/telegram.md",
-      "scheduled_at": "2026-12-01T00:00:00+05:30",
+      "scheduled_at": "2026-11-29T08:40:29+00:00",
       "status": "pending",
       "manual": false,
       "attempts": 0,
