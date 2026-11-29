@@ -270,11 +270,9 @@ def reschedule(start: date, per_week: int) -> None:
 
 
 PACE_GROUPS = [
-    # One article becomes three drops, eight hours apart. Every channel still
-    # gets the article; the brand simply posts more often than it writes.
-    ("blog", "telegram"),
-    ("linkedin", "threads"),
-    ("instagram_carousel",),
+    # Every drop goes to every connected channel at the same time. One article
+    # is one slot; the brand writes three articles a day to sustain it.
+    ("blog", "telegram", "linkedin", "threads", "instagram_carousel"),
 ]
 
 
@@ -294,11 +292,11 @@ def _next_slots(every_hours: int, count: int, now: datetime | None = None) -> li
 
 
 def pace(every_hours: int = 8) -> None:
-    """Lay pending articles out as drops every N hours, rotating the channels.
+    """Lay pending articles out on slots every N hours, every channel per slot.
 
-    This is what makes a small library sustain a high posting cadence: each
-    article is published to the blog and Telegram, then LinkedIn and Threads
-    eight hours later, then Instagram eight hours after that.
+    One article fills one slot: blog, Telegram, LinkedIn, Threads and the
+    Instagram carousel all go out together, then the next article eight hours
+    later. Three articles a day therefore keeps all five feeds fed.
     """
     queue = read_json(QUEUE_PATH, {}) or {}
     items = queue.get("items", [])
