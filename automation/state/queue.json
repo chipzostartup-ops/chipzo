@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T09:23:40+00:00",
+  "updated_at": "2026-11-29T11:23:26+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -60,11 +60,11 @@
       "platform": "blog",
       "file": "content/out/asic-design-flow/blog.html",
       "scheduled_at": "2026-11-29T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-29T11:23:26+00:00"
     },
     {
       "id": "asic-design-flow:instagram_carousel",
@@ -73,11 +73,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/asic-design-flow/instagram_carousel.txt",
       "scheduled_at": "2026-11-29T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-29T11:23:26+00:00"
     },
     {
       "id": "asic-design-flow:linkedin",
@@ -86,11 +86,11 @@
       "platform": "linkedin",
       "file": "content/out/asic-design-flow/linkedin.txt",
       "scheduled_at": "2026-11-29T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-29T11:23:26+00:00"
     },
     {
       "id": "asic-design-flow:telegram",
@@ -99,11 +99,11 @@
       "platform": "telegram",
       "file": "content/out/asic-design-flow/telegram.md",
       "scheduled_at": "2026-11-29T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-29T11:23:26+00:00"
     },
     {
       "id": "asic-design-flow:threads",
@@ -112,11 +112,11 @@
       "platform": "threads",
       "file": "content/out/asic-design-flow/threads.txt",
       "scheduled_at": "2026-11-29T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-29T11:23:26+00:00"
     },
     {
       "id": "setup-time-vs-hold-time:linkedin",
