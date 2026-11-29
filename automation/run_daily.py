@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from datetime import datetime, timedelta, timezone, date
 from pathlib import Path
 
@@ -127,12 +128,13 @@ def dispatch(item: dict, cfg: dict) -> None:
     text = path.read_text(encoding="utf-8")
 
     if item["platform"] in buffer.PLATFORMS and cfg.get("buffer", {}).get("enabled"):
-        # Queued with its planned time so LinkedIn/X/Facebook land on the same
-        # schedule the rest of the pipeline uses. Instagram needs its slides.
+        # Due now means publish now; only a genuinely future slot is scheduled.
+        # Without this Buffer's addToQueue can push a "due" post hours later.
+        due = parse_dt(item["scheduled_at"]) <= now_utc()
         if item["platform"] == "instagram_carousel":
-            buffer.send_carousel(item["slug"], cfg=cfg, due_at=item["scheduled_at"])
+            buffer.send_carousel(item["slug"], cfg=cfg, due_at=item["scheduled_at"], share_now=due)
         else:
-            buffer.send_file(item["platform"], path, cfg=cfg, due_at=item["scheduled_at"])
+            buffer.send_file(item["platform"], path, cfg=cfg, due_at=item["scheduled_at"], share_now=due)
     elif item["platform"] == "telegram":
         telegram.send(text, cfg)
     elif item["platform"] == "blog":
@@ -162,15 +164,32 @@ def dispatch(item: dict, cfg: dict) -> None:
         raise RuntimeError(f"no automated sender for {item['platform']}")
 
 
-def refresh_after_publish(slug: str, cfg: dict) -> None:
-    """Blogger just created a post. Learn its real URL and regenerate the rest."""
-    try:
-        links.invalidate()
-        links.sync(verbose=False)
-    except Exception as exc:  # noqa: BLE001
-        print(f"          (link sync skipped: {exc})")
+def refresh_after_publish(slug: str, cfg: dict, wait_seconds: int = 120) -> None:
+    """Blogger just created a post. Learn its real URL and regenerate the rest.
+
+    Post-by-email is asynchronous, so the feed can lag by a few seconds. The
+    social files copied from the queue must not go out with a guessed URL, so
+    wait for the real one before rebuilding them.
+    """
+    url = None
+    deadline = time.time() + wait_seconds
+    while True:
+        try:
+            links.invalidate()
+            links.sync(verbose=False)
+            url = links.resolve(slug)
+        except Exception as exc:  # noqa: BLE001
+            print(f"          (link sync skipped: {exc})")
+            return
+        if url or time.time() >= deadline:
+            break
+        time.sleep(15)
+
+    if not url:
+        print("          (Blogger has not published it yet; the platform files keep the placeholder URL)")
         return
 
+    print(f"          (real URL: {url})")
     manifest = read_json(ROOT / "content" / "out" / slug / "manifest.json", {}) or {}
     source = manifest.get("source")
     if not source:

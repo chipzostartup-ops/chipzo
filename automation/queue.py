@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -38,9 +38,11 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 # key, output file, local time (HH:MM), manual?
 PLATFORMS = [
-    ("linkedin",          "linkedin.txt",            "08:30", True),
-    ("threads",           "threads.txt",             "08:45", True),
-    ("blog",              "blog.html",               "09:00", False),
+    # Blog first: LinkedIn and Threads need the real URL, which only exists
+    # after Blogger publishes. The dispatcher regenerates them in the same run.
+    ("blog",              "blog.html",               "08:30", False),
+    ("linkedin",          "linkedin.txt",            "10:00", True),
+    ("threads",           "threads.txt",             "10:15", True),
     ("facebook",          "facebook.txt",            "12:30", False),
     ("telegram",          "telegram.md",             "18:30", False),
     ("whatsapp",          "whatsapp.txt",            "19:00", True),
@@ -115,15 +117,16 @@ def build(start: date, per_week: int, reset: bool) -> None:
             h, mi = (int(x) for x in hhmm.split(":"))
             when = base.replace(hour=h, minute=mi)
 
-            # priority platforms are every topic; secondary ones on alternating topics
-            if key in {"instagram_carousel", "instagram_reel", "x_thread"} and idx % 3 != 0:
+            # Instagram is the third Buffer channel, so it runs on every post.
+            # X and the reel stay occasional until those channels are connected.
+            if key in {"instagram_reel", "x_thread"} and idx % 3 != 0:
                 continue
 
             item_id = f"{m['slug']}:{key}"
             prev = old.get(item_id, {})
             # A channel added to PLATFORMS later must not conjure past rows for
             # every old post: they would all be due at once and publish in a burst.
-            if key == "threads" and item_id not in old and when.date() < date.today():
+            if item_id not in old and when.date() < date.today():
                 continue
             # keep existing schedule if already dispatched
             scheduled = prev.get("scheduled_at") or when.isoformat()
@@ -266,6 +269,90 @@ def reschedule(start: date, per_week: int) -> None:
         print(f"  {slug:<34}{min(days) if days else '-'}")
 
 
+PACE_GROUPS = [
+    # One article becomes three drops, eight hours apart. Every channel still
+    # gets the article; the brand simply posts more often than it writes.
+    ("blog", "telegram"),
+    ("linkedin", "threads"),
+    ("instagram_carousel",),
+]
+
+
+def _next_slots(every_hours: int, count: int, now: datetime | None = None) -> list[datetime]:
+    now = now or datetime.now(IST)
+    slots: list[datetime] = []
+    day = now.date()
+    while len(slots) < count:
+        for hour in range(0, 24, every_hours):
+            when = datetime.combine(day, time(hour, 0), tzinfo=IST)
+            if when > now + timedelta(minutes=20):
+                slots.append(when)
+                if len(slots) == count:
+                    break
+        day += timedelta(days=1)
+    return slots
+
+
+def pace(every_hours: int = 8) -> None:
+    """Lay pending articles out as drops every N hours, rotating the channels.
+
+    This is what makes a small library sustain a high posting cadence: each
+    article is published to the blog and Telegram, then LinkedIn and Threads
+    eight hours later, then Instagram eight hours after that.
+    """
+    queue = read_json(QUEUE_PATH, {}) or {}
+    items = queue.get("items", [])
+    automated = {"blog", "telegram", "linkedin", "threads", "instagram_carousel"}
+
+    pending: dict[str, list] = {}
+    for i in items:
+        if i["status"] in {"pending", "failed"}:
+            pending.setdefault(i["slug"], []).append(i)
+
+    slugs = [
+        s
+        for s in pending
+        if s != "_digest" and any(r["platform"] in automated for r in pending[s])
+    ]
+    first = {s: min(parse_dt(r["scheduled_at"]) for r in pending[s]) for s in slugs}
+    slugs.sort(key=lambda s: first[s])
+
+    slots = _next_slots(every_hours, len(slugs) * len(PACE_GROUPS))
+    slot_index = 0
+    assigned: list[tuple[datetime, str, str]] = []
+
+    for slug in slugs:
+        rows = pending[slug]
+        for group in PACE_GROUPS:
+            members = [r for r in rows if r["platform"] in group]
+            if not members:
+                continue
+            when = slots[slot_index]
+            slot_index += 1
+            for r in members:
+                r["scheduled_at"] = when.isoformat()
+                r["status"] = "pending"
+                r["last_error"] = ""
+            assigned.append((when, slug, "+".join(group)))
+
+    # Channels with no live connection (Facebook, WhatsApp, X, reels) would
+    # otherwise sit overdue forever and be reported on every run.
+    for slug in slugs:
+        for r in pending[slug]:
+            if r["platform"] not in automated:
+                r["status"] = "skipped"
+                r["last_error"] = "channel not connected"
+
+    items.sort(key=lambda i: (i["scheduled_at"], i["slug"], i["platform"]))
+    queue["items"] = items
+    queue["updated_at"] = now_utc().isoformat(timespec="seconds")
+    write_json(QUEUE_PATH, queue)
+
+    print(f"8-hour plan: {len(assigned)} drop(s) across {len(slugs)} article(s)")
+    for when, slug, group in assigned:
+        print(f"  {when.strftime('%Y-%m-%d %H:%M')}  {slug:<34} {group}")
+
+
 def show_list(limit: int = 25) -> None:
     queue = read_json(QUEUE_PATH, {}) or {}
     items = queue.get("items", [])
@@ -302,7 +389,7 @@ def main() -> int:
 
     b = sub.add_parser("build", help="(re)build the schedule")
     b.add_argument("--start", default=date.today().isoformat())
-    b.add_argument("--per-week", type=int, default=3)
+    b.add_argument("--per-week", type=int, default=7)
     b.add_argument("--reset", action="store_true", help="reset all statuses")
 
     lst = sub.add_parser("list", help="show upcoming items")
@@ -313,7 +400,10 @@ def main() -> int:
 
     rs = sub.add_parser("reschedule", help="move every unsent post to future slots")
     rs.add_argument("--start", default=(date.today() + timedelta(days=1)).isoformat())
-    rs.add_argument("--per-week", type=int, default=3)
+    rs.add_argument("--per-week", type=int, default=7)
+
+    pc = sub.add_parser("pace", help="post every N hours, rotating the channels")
+    pc.add_argument("--every-hours", type=int, default=8)
 
     args = ap.parse_args()
     if args.cmd == "build":
@@ -324,6 +414,8 @@ def main() -> int:
         mark_done(args.item_id)
     elif args.cmd == "reschedule":
         reschedule(date.fromisoformat(args.start), args.per_week)
+    elif args.cmd == "pace":
+        pace(args.every_hours)
     else:
         ap.print_help()
     return 0

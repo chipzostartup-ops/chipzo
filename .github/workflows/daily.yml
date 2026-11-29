@@ -2,11 +2,9 @@ name: chipzo-daily
 
 on:
   schedule:
-    # GitHub cron is UTC. These land at 09:30, 18:30 and 00:30 IST.
-    # They are deliberately a few minutes AFTER the publish slots (09:00 blog,
-    # 18:30 Telegram) because the dispatcher only sends items whose time has
-    # already passed.
-    - cron: "0 4,13,19 * * *"
+    # GitHub cron is UTC. These land at 08:30, 16:30 and 00:30 IST, thirty
+    # minutes after each 8-hour publishing slot (08:00, 16:00, 00:00).
+    - cron: "0 3,11,19 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -84,6 +82,11 @@ jobs:
           else
             echo "no SUBSCRIBERS_CSV secret - email items stay manual"
           fi
+
+      - name: Recover published URLs
+        # links.json is not committed (it is generated), so CI starts blind.
+        # Without this every regenerated post would use a guessed URL.
+        run: python automation/links.py sync
 
       - name: Regenerate platform files
         run: python automation/repurpose.py --all
