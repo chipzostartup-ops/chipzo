@@ -44,7 +44,7 @@ jobs:
       - name: Check secrets
         run: |
           core="TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID SMTP_HOST SMTP_USER SMTP_PASSWORD"
-          extra="BLOGGER_EMAIL SMTP_PORT SMTP_FROM"
+          extra="BLOGGER_EMAIL SMTP_PORT SMTP_FROM BUFFER_API_KEY"
           missing=0
           for name in $core; do
             if [ -z "${!name}" ]; then

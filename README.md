@@ -116,24 +116,46 @@ py -3 automation\dashboard.py
 start dashboard\index.html
 ```
 
-If the schedule ever falls behind — a failed cron, a week away — every slot ends
-up in the past and nothing can publish again, because `build` never moves a post
-it has already seen. Shift the backlog forward instead:
+### Step 5b — post every 8 hours (the default cadence)
+
+The brand posts three times a day, not three times a week. One article becomes
+three drops eight hours apart, so a small library still fills a busy feed:
+
+| Drop | IST | Channels |
+|------|-----|----------|
+| 1 | 00:00 | blog + Telegram |
+| 2 | 08:00 | LinkedIn + Threads |
+| 3 | 16:00 | Instagram carousel |
+
+Rebuild the whole plan with:
 
 ```powershell
-py -3 automation\queue.py reschedule --start 2026-11-27
+py -3 automation\queue.py build --per-week 7
+py -3 automation\queue.py pace --every-hours 8
+```
+
+`pace` only touches unsent rows, so published work is never repeated, and it
+marks channels that are not connected as skipped instead of leaving them
+overdue forever.
+
+If the schedule ever falls behind — a failed cron, a week away — every slot ends
+up in the past and nothing can publish again, because `build` never moves a post
+it has already seen. `pace` is the fix:
+
+```powershell
 py -3 automation\queue.py build                # regenerates the digests
+py -3 automation\queue.py pace --every-hours 8 # next free slots, starting now
 ```
 
 Already-sent items keep their dates, so history stays honest.
 
-### Step 6 — hand LinkedIn, X and Facebook to Buffer (free plan)
+### Step 6 — hand LinkedIn, Threads and Instagram to Buffer (free plan)
 
 Buffer's free plan covers 3 channels with an API key, which turns the three
 biggest copy-paste chores into scheduled sends:
 
-1. On [buffer.com](https://buffer.com) connect **LinkedIn**, **X** and your
-   **Facebook page** — exactly three channels, the free limit.
+1. On [buffer.com](https://buffer.com) connect **LinkedIn**, **Threads** and
+   **Instagram** — exactly three channels, the free limit.
 2. Create a key at **publish.buffer.com/settings/api**.
 3. Save it and verify:
 
@@ -145,11 +167,11 @@ Add the same key to GitHub as the `BUFFER_API_KEY` secret, or CI cannot post.
 Locally the key may also live in `.buffer-key` (gitignored); CI only reads the
 secret.
 
-Once it is on, `run_daily.py` queues LinkedIn, X threads and Facebook posts
-through Buffer with the same schedule the blog uses, and `manual_tasks.md` keeps
-only WhatsApp and the Instagram scripts. Buffer uses its own posting slots, so
-an item scheduled for 08:30 may leave slightly later — that is Buffer picking a
-better time, not a missed run.
+Once it is on, `run_daily.py` posts LinkedIn, Threads and the Instagram carousel
+through Buffer at the same slots the blog uses, and `manual_tasks.md` keeps only
+WhatsApp and the Instagram reel script. A drop that is already due is published
+with `shareNow`; only a genuinely future slot is queued, so Buffer's own posting
+slots never delay an 8-hour drop.
 
 Platforms with no free API (WhatsApp, IG reels) stay manual on purpose —
 `run_daily.py` writes them to `automation/state/manual_tasks.md` with a one-line
