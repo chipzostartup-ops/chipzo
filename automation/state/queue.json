@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T08:34:55+00:00",
+  "updated_at": "2026-11-29T08:37:15+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -60,11 +60,11 @@
       "platform": "linkedin",
       "file": "content/out/setup-time-vs-hold-time/linkedin.txt",
       "scheduled_at": "2026-11-29T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-29T08:37:15+00:00"
     },
     {
       "id": "clock-domain-crossing-techniques:telegram",
