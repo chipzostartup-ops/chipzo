@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T03:39:36+00:00",
+  "updated_at": "2026-11-30T11:37:57+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -268,11 +268,11 @@
       "platform": "blog",
       "file": "content/out/vlsi-job-without-experience/blog.html",
       "scheduled_at": "2026-11-30T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T11:37:57+00:00"
     },
     {
       "id": "vlsi-job-without-experience:instagram_carousel",
@@ -281,11 +281,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/vlsi-job-without-experience/instagram_carousel.txt",
       "scheduled_at": "2026-11-30T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T11:37:57+00:00"
     },
     {
       "id": "vlsi-job-without-experience:linkedin",
@@ -294,11 +294,11 @@
       "platform": "linkedin",
       "file": "content/out/vlsi-job-without-experience/linkedin.txt",
       "scheduled_at": "2026-11-30T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T11:37:57+00:00"
     },
     {
       "id": "vlsi-job-without-experience:telegram",
@@ -307,11 +307,11 @@
       "platform": "telegram",
       "file": "content/out/vlsi-job-without-experience/telegram.md",
       "scheduled_at": "2026-11-30T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T11:37:57+00:00"
     },
     {
       "id": "vlsi-job-without-experience:threads",
@@ -320,11 +320,11 @@
       "platform": "threads",
       "file": "content/out/vlsi-job-without-experience/threads.txt",
       "scheduled_at": "2026-11-30T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T11:37:57+00:00"
     },
     {
       "id": "clock-domain-crossing-techniques:whatsapp",
