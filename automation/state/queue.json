@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T11:37:57+00:00",
+  "updated_at": "2026-11-30T19:38:11+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -346,11 +346,11 @@
       "platform": "blog",
       "file": "content/out/rtl-vs-verification/blog.html",
       "scheduled_at": "2026-12-01T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T19:38:11+00:00"
     },
     {
       "id": "rtl-vs-verification:instagram_carousel",
@@ -359,11 +359,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/rtl-vs-verification/instagram_carousel.txt",
       "scheduled_at": "2026-12-01T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T19:38:11+00:00"
     },
     {
       "id": "rtl-vs-verification:linkedin",
@@ -372,11 +372,11 @@
       "platform": "linkedin",
       "file": "content/out/rtl-vs-verification/linkedin.txt",
       "scheduled_at": "2026-12-01T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T19:38:11+00:00"
     },
     {
       "id": "rtl-vs-verification:telegram",
@@ -385,11 +385,11 @@
       "platform": "telegram",
       "file": "content/out/rtl-vs-verification/telegram.md",
       "scheduled_at": "2026-12-01T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T19:38:11+00:00"
     },
     {
       "id": "rtl-vs-verification:threads",
@@ -398,11 +398,11 @@
       "platform": "threads",
       "file": "content/out/rtl-vs-verification/threads.txt",
       "scheduled_at": "2026-12-01T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-11-30T19:38:11+00:00"
     },
     {
       "id": "clock-skew-vs-jitter:blog",
