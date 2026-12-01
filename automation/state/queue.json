@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T19:38:11+00:00",
+  "updated_at": "2026-12-01T04:34:24+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -236,19 +236,6 @@
       "sent_at": "2026-11-30T03:39:36+00:00"
     },
     {
-      "id": "digest:2026-11-30",
-      "slug": "_digest",
-      "title": "Weekly digest - 3 article(s)",
-      "platform": "email",
-      "file": "content/out/_digest/2026-11-30.md",
-      "scheduled_at": "2026-11-30T10:00:00+05:30",
-      "status": "pending",
-      "manual": false,
-      "attempts": 0,
-      "last_error": "",
-      "sent_at": ""
-    },
-    {
       "id": "clock-domain-crossing-techniques:facebook",
       "slug": "clock-domain-crossing-techniques",
       "title": "Clock Domain Crossing — The 4 Techniques Interviewers Actually Test",
@@ -411,11 +398,11 @@
       "platform": "blog",
       "file": "content/out/clock-skew-vs-jitter/blog.html",
       "scheduled_at": "2026-12-01T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-01T04:34:24+00:00"
     },
     {
       "id": "clock-skew-vs-jitter:instagram_carousel",
@@ -424,11 +411,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/clock-skew-vs-jitter/instagram_carousel.txt",
       "scheduled_at": "2026-12-01T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-01T04:34:24+00:00"
     },
     {
       "id": "clock-skew-vs-jitter:linkedin",
@@ -437,11 +424,11 @@
       "platform": "linkedin",
       "file": "content/out/clock-skew-vs-jitter/linkedin.txt",
       "scheduled_at": "2026-12-01T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-01T04:34:24+00:00"
     },
     {
       "id": "clock-skew-vs-jitter:telegram",
@@ -450,11 +437,11 @@
       "platform": "telegram",
       "file": "content/out/clock-skew-vs-jitter/telegram.md",
       "scheduled_at": "2026-12-01T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-01T04:34:24+00:00"
     },
     {
       "id": "clock-skew-vs-jitter:threads",
@@ -463,11 +450,11 @@
       "platform": "threads",
       "file": "content/out/clock-skew-vs-jitter/threads.txt",
       "scheduled_at": "2026-12-01T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-01T04:34:24+00:00"
     },
     {
       "id": "asic-design-flow:facebook",
