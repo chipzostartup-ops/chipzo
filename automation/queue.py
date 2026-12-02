@@ -350,6 +350,26 @@ def pace(every_hours: int = 8) -> None:
     for when, slug, group in assigned:
         print(f"  {when.strftime('%Y-%m-%d %H:%M')}  {slug:<34} {group}")
 
+    # A hole in the rhythm is invisible in a green CI run: the next slot simply
+    # arrives late and nothing complains. Say it out loud instead.
+    last_sent = max(
+        (
+            parse_dt(i["scheduled_at"])
+            for i in items
+            if i["status"] == "sent" and i["platform"] in automated
+        ),
+        default=None,
+    )
+    if last_sent and slots:
+        gap = (slots[0] - last_sent).total_seconds() / 3600
+        if gap > every_hours + 0.5:
+            print(
+                f"  WARNING: {gap:.1f}h since the last drop "
+                f"({last_sent.strftime('%Y-%m-%d %H:%M')} -> {slots[0].strftime('%Y-%m-%d %H:%M')}). "
+                "Publish the oldest pending article now with "
+                "`run_daily.py --catchup 5` to close the hole."
+            )
+
 
 def show_list(limit: int = 25) -> None:
     queue = read_json(QUEUE_PATH, {}) or {}
