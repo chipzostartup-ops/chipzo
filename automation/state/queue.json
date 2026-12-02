@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T12:41:34+00:00",
+  "updated_at": "2026-12-02T20:36:34+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -853,11 +853,11 @@
       "platform": "blog",
       "file": "content/out/dft-scan-atpg/blog.html",
       "scheduled_at": "2026-12-03T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T20:36:34+00:00"
     },
     {
       "id": "dft-scan-atpg:instagram_carousel",
@@ -866,11 +866,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/dft-scan-atpg/instagram_carousel.txt",
       "scheduled_at": "2026-12-03T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T20:36:34+00:00"
     },
     {
       "id": "dft-scan-atpg:linkedin",
@@ -879,11 +879,11 @@
       "platform": "linkedin",
       "file": "content/out/dft-scan-atpg/linkedin.txt",
       "scheduled_at": "2026-12-03T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T20:36:34+00:00"
     },
     {
       "id": "dft-scan-atpg:telegram",
@@ -892,11 +892,11 @@
       "platform": "telegram",
       "file": "content/out/dft-scan-atpg/telegram.md",
       "scheduled_at": "2026-12-03T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T20:36:34+00:00"
     },
     {
       "id": "dft-scan-atpg:threads",
@@ -905,11 +905,11 @@
       "platform": "threads",
       "file": "content/out/dft-scan-atpg/threads.txt",
       "scheduled_at": "2026-12-03T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T20:36:34+00:00"
     },
     {
       "id": "sva-basics:blog",
