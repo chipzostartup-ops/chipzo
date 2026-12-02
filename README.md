@@ -118,16 +118,17 @@ start dashboard\index.html
 
 ### Step 5b — post every 8 hours (the default cadence)
 
-The brand posts three times a day, not three times a week. One article becomes
-three drops eight hours apart, so a small library still fills a busy feed:
+The brand posts three times a day, and every drop goes to every connected
+channel at the same time:
 
-| Drop | IST | Channels |
-|------|-----|----------|
-| 1 | 00:00 | blog + Telegram |
-| 2 | 08:00 | LinkedIn + Threads |
-| 3 | 16:00 | Instagram carousel |
+| Slot (IST) | Channels in the same drop |
+|------------|---------------------------|
+| 00:00 | blog + Telegram + LinkedIn + Threads + Instagram carousel |
+| 08:00 | blog + Telegram + LinkedIn + Threads + Instagram carousel |
+| 16:00 | blog + Telegram + LinkedIn + Threads + Instagram carousel |
 
-Rebuild the whole plan with:
+One article is one drop, so this consumes **three articles a day** (21 a week)
+and the queue must always hold more articles than that.
 
 ```powershell
 py -3 automation\queue.py build --per-week 7
