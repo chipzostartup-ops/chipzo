@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T20:39:14+00:00",
+  "updated_at": "2026-12-02T04:42:23+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -645,11 +645,11 @@
       "platform": "blog",
       "file": "content/out/blocking-vs-nonblocking/blog.html",
       "scheduled_at": "2026-12-02T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T04:42:23+00:00"
     },
     {
       "id": "blocking-vs-nonblocking:instagram_carousel",
@@ -658,11 +658,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/blocking-vs-nonblocking/instagram_carousel.txt",
       "scheduled_at": "2026-12-02T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T04:42:23+00:00"
     },
     {
       "id": "blocking-vs-nonblocking:linkedin",
@@ -671,11 +671,11 @@
       "platform": "linkedin",
       "file": "content/out/blocking-vs-nonblocking/linkedin.txt",
       "scheduled_at": "2026-12-02T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T04:42:23+00:00"
     },
     {
       "id": "blocking-vs-nonblocking:telegram",
@@ -684,11 +684,11 @@
       "platform": "telegram",
       "file": "content/out/blocking-vs-nonblocking/telegram.md",
       "scheduled_at": "2026-12-02T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T04:42:23+00:00"
     },
     {
       "id": "blocking-vs-nonblocking:threads",
@@ -697,11 +697,11 @@
       "platform": "threads",
       "file": "content/out/blocking-vs-nonblocking/threads.txt",
       "scheduled_at": "2026-12-02T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-02T04:42:23+00:00"
     },
     {
       "id": "latch-vs-flip-flop:linkedin",
