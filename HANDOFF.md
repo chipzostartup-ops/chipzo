@@ -184,10 +184,15 @@ Read these before changing anything.
    not move a stale backlog. Use `pace`.
 6. **Buffer free plan** allows 10 queued posts per channel. Because due drops
    use `shareNow`, the queue never fills. Keep it that way.
-7. Windows: `Set-Content -Encoding UTF8` writes a BOM that breaks `json.load`.
+7. **A hole in the rhythm is silent.** A missed slot just means the next drop is
+   late; every run still looks green. `queue.py pace` now prints a warning when
+   the gap since the last drop exceeds the interval. Close a hole with
+   `py -3 automation\run_daily.py --catchup 5` (five rows = one article on all
+   five channels), then commit `queue.json`.
+8. Windows: `Set-Content -Encoding UTF8` writes a BOM that breaks `json.load`.
    Use Python to write JSON. PowerShell renders UTF-8 em dashes as mojibake;
    trust Python, not the console.
-8. `.buffer-key` and `automation/config.json` are gitignored. Keep them that
+9. `.buffer-key` and `automation/config.json` are gitignored. Keep them that
    way.
 
 ---
