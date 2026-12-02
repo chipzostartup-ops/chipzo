@@ -334,6 +334,9 @@ def build_blog(meta: dict, sec: dict, cfg: dict) -> str:
     toc = f'<div class="toc"><strong>In this post</strong><ul>{toc_items}</ul></div>' if toc_items else ""
 
     product = brand.get("product_url") or brand.get("lead_magnet_url") or ""
+    # Public channel handle, verified to resolve to the "Chipzo" channel. Set
+    # brand.telegram_url to override; the default means CI needs no new secret.
+    telegram_url = brand.get("telegram_url") or "https://t.me/chipzostartup"
 
     schema = {
         "@context": "https://schema.org",
@@ -397,6 +400,7 @@ padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px}}
 <p>Grab the free {brand['name']} VLSI Interview Bank — 120 questions with answers.</p>
 {f'<a href="{htmllib.escape(product)}">Get it free →</a>' if product else ''}
 </div>
+<p>Get the next one the minute it is published: <a href="{htmllib.escape(telegram_url)}">join the {brand['name']} Telegram channel</a>.</p>
 <p><em>{brand['tagline']}</em></p>
 </article>
 </main>
