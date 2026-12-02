@@ -3,6 +3,10 @@
 VLSI / semiconductor brand. Blog + services + digital products.
 Everything here runs on **free tiers and free APIs**. No paid tools. No ads spend.
 
+> **New here? Read [HANDOFF.md](HANDOFF.md) first.** It is the full operational
+> state: what is live, how the 8-hour pipeline works, where the credentials
+> live, the known traps, and the growth plan.
+
 ---
 
 ## The core idea
