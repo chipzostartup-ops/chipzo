@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T11:14:18+00:00",
+  "updated_at": "2026-12-02T12:41:34+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1928,7 +1928,7 @@
     {
       "id": "digest:2026-12-07",
       "slug": "_digest",
-      "title": "Weekly digest - 14 article(s)",
+      "title": "Weekly digest - 22 article(s)",
       "platform": "email",
       "file": "content/out/_digest/2026-12-07.md",
       "scheduled_at": "2026-12-07T10:00:00+05:30",
@@ -3317,19 +3317,6 @@
       "sent_at": ""
     },
     {
-      "id": "digest:2026-12-21",
-      "slug": "_digest",
-      "title": "Weekly digest - 6 article(s)",
-      "platform": "email",
-      "file": "content/out/_digest/2026-12-21.md",
-      "scheduled_at": "2026-12-21T10:00:00+05:30",
-      "status": "pending",
-      "manual": false,
-      "attempts": 0,
-      "last_error": "",
-      "sent_at": ""
-    },
-    {
       "id": "ocv-derating-aocv:facebook",
       "slug": "ocv-derating-aocv",
       "title": "OCV, AOCV and POCV - Why Timing Analysis Adds Pessimism on Purpose",
@@ -3561,19 +3548,6 @@
       "manual": true,
       "attempts": 0,
       "last_error": "channel not connected",
-      "sent_at": ""
-    },
-    {
-      "id": "digest:2026-12-28",
-      "slug": "_digest",
-      "title": "Weekly digest - 7 article(s)",
-      "platform": "email",
-      "file": "content/out/_digest/2026-12-28.md",
-      "scheduled_at": "2026-12-28T10:00:00+05:30",
-      "status": "pending",
-      "manual": false,
-      "attempts": 0,
-      "last_error": "",
       "sent_at": ""
     },
     {
@@ -3834,19 +3808,6 @@
       "manual": false,
       "attempts": 0,
       "last_error": "channel not connected",
-      "sent_at": ""
-    },
-    {
-      "id": "digest:2027-01-04",
-      "slug": "_digest",
-      "title": "Weekly digest - 7 article(s)",
-      "platform": "email",
-      "file": "content/out/_digest/2027-01-04.md",
-      "scheduled_at": "2027-01-04T10:00:00+05:30",
-      "status": "pending",
-      "manual": false,
-      "attempts": 0,
-      "last_error": "",
       "sent_at": ""
     },
     {
