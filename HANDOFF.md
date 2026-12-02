@@ -228,8 +228,9 @@ The engine is done. Growth is now the only job. Work in this order.
    them yourself in batches of 7 and commit with cards.
 2. Verify three consecutive days where all five channels report `sent`.
 3. Clear the stale Buffer error post.
-4. Add a `sent` count and a 7-day completion rate to `dashboard.py` so health is
-   one number, not a scroll.
+4. ~~Add a 7-day completion rate to `dashboard.py`~~ **Done.** The dashboard has a
+   Health row (7-day completion, hours since last drop, overdue, runway in days)
+   and `dashboard.py` prints the same line, which CI shows in its log.
 
 ### Phase 2 — widen distribution (free only)
 

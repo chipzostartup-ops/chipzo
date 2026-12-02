@@ -31,6 +31,71 @@ from common import (  # noqa: E402
 QUEUE_PATH = STATE / "queue.json"
 
 
+def compute_health(items: list[dict], now: datetime, window_days: int = 7) -> dict:
+    """One-number health: how much of what was due in the window actually went out.
+
+    Only live channels count. Rows marked skipped (channel not connected) or
+    manual (copy-paste tasks) are not the pipeline's job, so they must not
+    drag the rate down. A row is "due" once its slot has passed.
+    """
+    live = [i for i in items if i.get("status") != "skipped" and not i.get("manual")]
+    since = now - timedelta(days=window_days)
+
+    def due_at(i: dict):
+        try:
+            return parse_dt(i["scheduled_at"])
+        except Exception:
+            return None
+
+    due = [i for i in live if (d := due_at(i)) is not None and since <= d <= now]
+    sent = [i for i in due if i.get("status") == "sent"]
+    failed = [i for i in due if i.get("status") == "failed"]
+    overdue = [i for i in due if i.get("status") == "pending"]
+
+    sent_times = []
+    for i in live:
+        if i.get("status") == "sent" and i.get("sent_at"):
+            try:
+                sent_times.append(parse_dt(i["sent_at"]))
+            except Exception:
+                pass
+    last_sent = max(sent_times) if sent_times else None
+    hours_since = round((now - last_sent).total_seconds() / 3600, 1) if last_sent else None
+
+    per_platform = {}
+    for i in due:
+        p = i.get("platform", "?")
+        row = per_platform.setdefault(p, {"due": 0, "sent": 0})
+        row["due"] += 1
+        row["sent"] += i.get("status") == "sent"
+
+    # Supply: distinct articles still waiting, and how far ahead they run.
+    # Blog rows mark the article drops; weekly email digests sit further out
+    # and would make the runway look longer than the real content supply.
+    pending = [
+        i for i in live
+        if i.get("status") == "pending" and i.get("platform") == "blog"
+        and (d := due_at(i)) and d > now
+    ]
+    pending_slugs = {i.get("slug") for i in pending}
+    runway_to = max((due_at(i) for i in pending), default=None)
+    runway_days = round((runway_to - now).total_seconds() / 86400, 1) if runway_to else 0.0
+
+    rate = round(100 * len(sent) / len(due), 1) if due else None
+    return {
+        "window_days": window_days,
+        "due": len(due),
+        "sent": len(sent),
+        "failed": len(failed),
+        "overdue": len(overdue),
+        "completion_pct": rate,
+        "hours_since_last_sent": hours_since,
+        "per_platform": per_platform,
+        "articles_queued": len(pending_slugs),
+        "runway_days": runway_days,
+    }
+
+
 def collect() -> dict:
     cfg = load_config()
     queue = read_json(QUEUE_PATH, {}) or {"items": []}
@@ -54,8 +119,11 @@ def collect() -> dict:
     )
     next7 = [i for i in upcoming if parse_dt(i["scheduled_at"]) <= now + timedelta(days=7)]
 
+    health = compute_health(items, now)
+
     return {
         "brand": cfg.get("brand", {}),
+        "health": health,
         "dry_run": cfg.get("publish", {}).get("dry_run", True),
         "generated": now.isoformat(timespec="seconds"),
         "totals": {
@@ -137,6 +205,10 @@ footer{color:var(--muted);font-size:12px;padding:0 32px 40px}
   <div class="sub">Built __GENERATED__ &middot; dry run: <code>__DRY__</code></div>
 </header>
 <main>
+  <section>
+    <h2>Health</h2>
+    <div class="grid" id="health"></div>
+  </section>
   <div class="grid" id="cards"></div>
 
   <section>
@@ -171,6 +243,17 @@ const DATA = __DATA__;
 
 const card = (n, l, cls='') =>
   `<div class="card ${cls}"><div class="n">${n}</div><div class="l">${l}</div></div>`;
+
+const H = DATA.health;
+const rateCls = H.completion_pct === null ? '' : H.completion_pct >= 98 ? 'good' : H.completion_pct >= 90 ? 'warn' : 'bad';
+const gapCls = H.hours_since_last_sent === null ? '' : H.hours_since_last_sent > 9 ? 'bad' : 'good';
+const runCls = H.runway_days < 3 ? 'bad' : H.runway_days < 7 ? 'warn' : 'good';
+document.getElementById('health').innerHTML = [
+  card(H.completion_pct === null ? 'n/a' : H.completion_pct + '%', `${H.window_days}-day completion (${H.sent}/${H.due})`, rateCls),
+  card(H.hours_since_last_sent === null ? 'n/a' : H.hours_since_last_sent + 'h', 'since last drop', gapCls),
+  card(H.overdue, 'overdue now', H.overdue ? 'bad' : 'good'),
+  card(H.runway_days + 'd', `runway (${H.articles_queued} articles)`, runCls),
+].join('');
 
 document.getElementById('cards').innerHTML = [
   card(DATA.totals.pending, 'pending'),
@@ -229,6 +312,11 @@ def main() -> int:
     out = DASHBOARD / "index.html"
     write_text(out, html)
     print(f"Dashboard written -> {out}")
+    h = data["health"]
+    pct = "n/a" if h["completion_pct"] is None else f"{h['completion_pct']}%"
+    print(f"  HEALTH {h['window_days']}d completion={pct} ({h['sent']}/{h['due']}) "
+          f"overdue={h['overdue']} last_drop={h['hours_since_last_sent']}h ago "
+          f"runway={h['runway_days']}d / {h['articles_queued']} articles")
     print(f"  pending={data['totals']['pending']} sent={data['totals']['sent']} "
           f"failed={data['totals']['failed']} topics={data['totals']['topics']}")
     print("  open it: start dashboard/index.html")
