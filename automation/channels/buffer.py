@@ -200,8 +200,14 @@ def create_post(
     draft: bool = False,
     assets: list[str] | None = None,
     share_now: bool = False,
+    video: str | None = None,
 ) -> dict:
-    """Schedule one post on the Buffer channel that matches `platform`."""
+    """Schedule one post on the Buffer channel that matches `platform`.
+
+    `video` is a public MP4 URL. With platform instagram_carousel it turns the
+    post into an Instagram Reel on the same channel; it cannot be mixed with
+    image assets.
+    """
     cfg = cfg or load_config()
     if platform not in SERVICE:
         raise RuntimeError(f"buffer has no mapping for {platform}")
@@ -225,8 +231,14 @@ def create_post(
         "schedulingType": "automatic",
     }
 
+    if video and assets:
+        raise RuntimeError("a post is either images or one video, not both")
     if assets:
         payload["assets"] = [{"image": {"url": url}} for url in assets]
+    if video:
+        if platform != "instagram_carousel":
+            raise RuntimeError("video posts are only wired for Instagram (reels)")
+        payload["assets"] = [{"video": {"url": video}}]
 
     if platform == "x_thread":
         tweets = split_thread(text)
@@ -240,9 +252,11 @@ def create_post(
     if platform == "instagram_carousel":
         # Two fields Buffer's docs omit: without a type it rejects the post, and
         # without shouldShareToFeed it rejects the metadata object.
-        if not assets:
-            raise RuntimeError("Instagram needs at least one public image URL")
-        payload["metadata"] = {"instagram": {"type": "post", "shouldShareToFeed": True}}
+        if not assets and not video:
+            raise RuntimeError("Instagram needs at least one public image URL or one video URL")
+        payload["metadata"] = {
+            "instagram": {"type": "reel" if video else "post", "shouldShareToFeed": True}
+        }
 
     if share_now:
         payload["mode"] = "shareNow"
@@ -339,6 +353,49 @@ def send_carousel(
     )
 
 
+REELS_BASE = "https://raw.githubusercontent.com/chipzostartup-ops/chipzo/main/content/reels"
+
+
+def reel_caption(path: Path) -> str:
+    """The reel script ends with a CAPTION block; that is the Instagram text."""
+    return carousel_caption(path)
+
+
+def reel_url(slug: str, cfg: dict | None = None) -> str:
+    """Public URL of the rendered reel. It must already be committed and pushed."""
+    cfg = cfg or load_config()
+    base = ((cfg.get("buffer", {}) or {}).get("reels_base") or REELS_BASE).rstrip("/")
+    video = ROOT / "content" / "reels" / slug / "reel.mp4"
+    if not video.exists():
+        raise RuntimeError(f"no rendered reel at {video} - run: python automation/reels.py --slug {slug}")
+    return f"{base}/{slug}/reel.mp4"
+
+
+def send_reel(
+    slug: str,
+    cfg: dict | None = None,
+    due_at=None,
+    share_now: bool = False,
+    dry_run: bool = False,
+    draft: bool = False,
+) -> dict:
+    """Post a rendered reel to Instagram through Buffer."""
+    cfg = cfg or load_config()
+    script = ROOT / "content" / "out" / slug / "instagram_reel.txt"
+    if not script.exists():
+        raise RuntimeError(f"missing reel script: {script}")
+    return create_post(
+        "instagram_carousel",
+        reel_caption(script),
+        cfg=cfg,
+        due_at=due_at,
+        dry_run=dry_run,
+        draft=draft,
+        share_now=share_now,
+        video=reel_url(slug, cfg),
+    )
+
+
 def ready_platforms(cfg: dict | None = None) -> set[str]:
     """Which queue platforms actually have a Buffer channel right now."""
     return set(channel_map(cfg))
@@ -372,6 +429,7 @@ def main() -> int:
     ap.add_argument("--due", help="ISO timestamp; omit to let Buffer pick the next slot")
     ap.add_argument("--test", choices=sorted(SERVICE), help="save a test post as a Buffer draft (publishes nothing)")
     ap.add_argument("--draft", action="store_true", help="save as a draft instead of scheduling")
+    ap.add_argument("--reel", metavar="SLUG", help="post content/reels/SLUG/reel.mp4 to Instagram as a Reel (use with --draft or --dry-run first)")
     ap.add_argument("--dry-run", action="store_true", help="print the request instead of sending")
     args = ap.parse_args()
 
@@ -384,6 +442,11 @@ def main() -> int:
             except RuntimeError as exc:
                 print(f"FAILED: {exc}")
                 return 1
+
+        if args.reel:
+            result = send_reel(args.reel, cfg=cfg, dry_run=args.dry_run, draft=args.draft)
+            print(json.dumps(result, indent=2)[:900])
+            return 0
 
         if args.test:
             platform = args.test
