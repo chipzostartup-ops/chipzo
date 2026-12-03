@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T20:36:34+00:00",
+  "updated_at": "2026-12-03T04:46:43+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -983,11 +983,11 @@
       "platform": "blog",
       "file": "content/out/dynamic-vs-leakage-power/blog.html",
       "scheduled_at": "2026-12-03T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T04:46:43+00:00"
     },
     {
       "id": "dynamic-vs-leakage-power:instagram_carousel",
@@ -996,11 +996,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/dynamic-vs-leakage-power/instagram_carousel.txt",
       "scheduled_at": "2026-12-03T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T04:46:43+00:00"
     },
     {
       "id": "dynamic-vs-leakage-power:linkedin",
@@ -1009,11 +1009,11 @@
       "platform": "linkedin",
       "file": "content/out/dynamic-vs-leakage-power/linkedin.txt",
       "scheduled_at": "2026-12-03T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T04:46:43+00:00"
     },
     {
       "id": "dynamic-vs-leakage-power:telegram",
@@ -1022,11 +1022,11 @@
       "platform": "telegram",
       "file": "content/out/dynamic-vs-leakage-power/telegram.md",
       "scheduled_at": "2026-12-03T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T04:46:43+00:00"
     },
     {
       "id": "dynamic-vs-leakage-power:threads",
@@ -1035,11 +1035,11 @@
       "platform": "threads",
       "file": "content/out/dynamic-vs-leakage-power/threads.txt",
       "scheduled_at": "2026-12-03T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T04:46:43+00:00"
     },
     {
       "id": "rtl-vs-verification:facebook",
