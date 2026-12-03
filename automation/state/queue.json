@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T04:46:43+00:00",
+  "updated_at": "2026-12-03T12:50:05+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1061,11 +1061,11 @@
       "platform": "blog",
       "file": "content/out/sta-wns-tns/blog.html",
       "scheduled_at": "2026-12-03T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T12:50:05+00:00"
     },
     {
       "id": "sta-wns-tns:instagram_carousel",
@@ -1074,11 +1074,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/sta-wns-tns/instagram_carousel.txt",
       "scheduled_at": "2026-12-03T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T12:50:05+00:00"
     },
     {
       "id": "sta-wns-tns:linkedin",
@@ -1087,11 +1087,11 @@
       "platform": "linkedin",
       "file": "content/out/sta-wns-tns/linkedin.txt",
       "scheduled_at": "2026-12-03T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T12:50:05+00:00"
     },
     {
       "id": "sta-wns-tns:telegram",
@@ -1100,10 +1100,10 @@
       "platform": "telegram",
       "file": "content/out/sta-wns-tns/telegram.md",
       "scheduled_at": "2026-12-03T16:00:00+05:30",
-      "status": "pending",
+      "status": "failed",
       "manual": false,
-      "attempts": 0,
-      "last_error": "",
+      "attempts": 1,
+      "last_error": "Telegram network error: [Errno 104] Connection reset by peer",
       "sent_at": ""
     },
     {
@@ -1113,11 +1113,11 @@
       "platform": "threads",
       "file": "content/out/sta-wns-tns/threads.txt",
       "scheduled_at": "2026-12-03T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T12:50:05+00:00"
     },
     {
       "id": "rtl-vs-verification:whatsapp",
