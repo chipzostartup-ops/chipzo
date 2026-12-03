@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T12:50:05+00:00",
+  "updated_at": "2026-12-03T20:36:34+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1100,11 +1100,11 @@
       "platform": "telegram",
       "file": "content/out/sta-wns-tns/telegram.md",
       "scheduled_at": "2026-12-03T16:00:00+05:30",
-      "status": "failed",
+      "status": "sent",
       "manual": false,
-      "attempts": 1,
-      "last_error": "Telegram network error: [Errno 104] Connection reset by peer",
-      "sent_at": ""
+      "attempts": 2,
+      "last_error": "",
+      "sent_at": "2026-12-03T20:36:34+00:00"
     },
     {
       "id": "sta-wns-tns:threads",
@@ -1139,11 +1139,11 @@
       "platform": "blog",
       "file": "content/out/clock-tree-synthesis/blog.html",
       "scheduled_at": "2026-12-04T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T20:36:34+00:00"
     },
     {
       "id": "clock-tree-synthesis:instagram_carousel",
@@ -1152,11 +1152,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/clock-tree-synthesis/instagram_carousel.txt",
       "scheduled_at": "2026-12-04T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T20:36:34+00:00"
     },
     {
       "id": "clock-tree-synthesis:linkedin",
@@ -1165,11 +1165,11 @@
       "platform": "linkedin",
       "file": "content/out/clock-tree-synthesis/linkedin.txt",
       "scheduled_at": "2026-12-04T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T20:36:34+00:00"
     },
     {
       "id": "clock-tree-synthesis:telegram",
@@ -1178,11 +1178,11 @@
       "platform": "telegram",
       "file": "content/out/clock-tree-synthesis/telegram.md",
       "scheduled_at": "2026-12-04T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T20:36:34+00:00"
     },
     {
       "id": "clock-tree-synthesis:threads",
@@ -1191,11 +1191,11 @@
       "platform": "threads",
       "file": "content/out/clock-tree-synthesis/threads.txt",
       "scheduled_at": "2026-12-04T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-03T20:36:34+00:00"
     },
     {
       "id": "uvm-phases:blog",
