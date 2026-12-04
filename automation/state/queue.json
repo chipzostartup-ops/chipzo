@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T11:29:47+00:00",
+  "updated_at": "2026-12-04T19:40:36+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1360,11 +1360,11 @@
       "platform": "blog",
       "file": "content/out/floorplanning-basics/blog.html",
       "scheduled_at": "2026-12-05T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T19:40:36+00:00"
     },
     {
       "id": "floorplanning-basics:instagram_carousel",
@@ -1373,11 +1373,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/floorplanning-basics/instagram_carousel.txt",
       "scheduled_at": "2026-12-05T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T19:40:36+00:00"
     },
     {
       "id": "floorplanning-basics:linkedin",
@@ -1386,11 +1386,11 @@
       "platform": "linkedin",
       "file": "content/out/floorplanning-basics/linkedin.txt",
       "scheduled_at": "2026-12-05T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T19:40:36+00:00"
     },
     {
       "id": "floorplanning-basics:telegram",
@@ -1399,11 +1399,11 @@
       "platform": "telegram",
       "file": "content/out/floorplanning-basics/telegram.md",
       "scheduled_at": "2026-12-05T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T19:40:36+00:00"
     },
     {
       "id": "floorplanning-basics:threads",
@@ -1412,11 +1412,11 @@
       "platform": "threads",
       "file": "content/out/floorplanning-basics/threads.txt",
       "scheduled_at": "2026-12-05T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T19:40:36+00:00"
     },
     {
       "id": "hold-time-violation-fixes:blog",
