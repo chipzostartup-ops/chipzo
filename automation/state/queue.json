@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T20:36:34+00:00",
+  "updated_at": "2026-12-04T03:55:26+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1204,11 +1204,11 @@
       "platform": "blog",
       "file": "content/out/uvm-phases/blog.html",
       "scheduled_at": "2026-12-04T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T03:55:26+00:00"
     },
     {
       "id": "uvm-phases:instagram_carousel",
@@ -1217,11 +1217,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/uvm-phases/instagram_carousel.txt",
       "scheduled_at": "2026-12-04T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T03:55:26+00:00"
     },
     {
       "id": "uvm-phases:linkedin",
@@ -1230,11 +1230,11 @@
       "platform": "linkedin",
       "file": "content/out/uvm-phases/linkedin.txt",
       "scheduled_at": "2026-12-04T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T03:55:26+00:00"
     },
     {
       "id": "uvm-phases:telegram",
@@ -1243,11 +1243,11 @@
       "platform": "telegram",
       "file": "content/out/uvm-phases/telegram.md",
       "scheduled_at": "2026-12-04T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T03:55:26+00:00"
     },
     {
       "id": "uvm-phases:threads",
@@ -1256,11 +1256,11 @@
       "platform": "threads",
       "file": "content/out/uvm-phases/threads.txt",
       "scheduled_at": "2026-12-04T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T03:55:26+00:00"
     },
     {
       "id": "clock-skew-vs-jitter:facebook",
