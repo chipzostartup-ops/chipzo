@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T03:55:26+00:00",
+  "updated_at": "2026-12-04T11:29:47+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1282,11 +1282,11 @@
       "platform": "blog",
       "file": "content/out/functional-vs-code-coverage/blog.html",
       "scheduled_at": "2026-12-04T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T11:29:47+00:00"
     },
     {
       "id": "functional-vs-code-coverage:instagram_carousel",
@@ -1295,11 +1295,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/functional-vs-code-coverage/instagram_carousel.txt",
       "scheduled_at": "2026-12-04T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T11:29:47+00:00"
     },
     {
       "id": "functional-vs-code-coverage:linkedin",
@@ -1308,11 +1308,11 @@
       "platform": "linkedin",
       "file": "content/out/functional-vs-code-coverage/linkedin.txt",
       "scheduled_at": "2026-12-04T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T11:29:47+00:00"
     },
     {
       "id": "functional-vs-code-coverage:telegram",
@@ -1321,11 +1321,11 @@
       "platform": "telegram",
       "file": "content/out/functional-vs-code-coverage/telegram.md",
       "scheduled_at": "2026-12-04T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T11:29:47+00:00"
     },
     {
       "id": "functional-vs-code-coverage:threads",
@@ -1334,11 +1334,11 @@
       "platform": "threads",
       "file": "content/out/functional-vs-code-coverage/threads.txt",
       "scheduled_at": "2026-12-04T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-04T11:29:47+00:00"
     },
     {
       "id": "clock-skew-vs-jitter:whatsapp",
