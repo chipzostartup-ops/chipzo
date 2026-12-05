@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T19:40:36+00:00",
+  "updated_at": "2026-12-05T03:37:35+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1425,11 +1425,11 @@
       "platform": "blog",
       "file": "content/out/hold-time-violation-fixes/blog.html",
       "scheduled_at": "2026-12-05T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-05T03:37:35+00:00"
     },
     {
       "id": "hold-time-violation-fixes:instagram_carousel",
@@ -1438,11 +1438,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/hold-time-violation-fixes/instagram_carousel.txt",
       "scheduled_at": "2026-12-05T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-05T03:37:35+00:00"
     },
     {
       "id": "hold-time-violation-fixes:linkedin",
@@ -1451,11 +1451,11 @@
       "platform": "linkedin",
       "file": "content/out/hold-time-violation-fixes/linkedin.txt",
       "scheduled_at": "2026-12-05T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-05T03:37:35+00:00"
     },
     {
       "id": "hold-time-violation-fixes:telegram",
@@ -1464,11 +1464,11 @@
       "platform": "telegram",
       "file": "content/out/hold-time-violation-fixes/telegram.md",
       "scheduled_at": "2026-12-05T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-05T03:37:35+00:00"
     },
     {
       "id": "hold-time-violation-fixes:threads",
@@ -1477,11 +1477,11 @@
       "platform": "threads",
       "file": "content/out/hold-time-violation-fixes/threads.txt",
       "scheduled_at": "2026-12-05T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-05T03:37:35+00:00"
     },
     {
       "id": "metastability-synchronizer:facebook",
