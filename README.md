@@ -195,6 +195,7 @@ chipzo/
 ├── SETUP-FREE-STACK.md        ← step-by-step setup of every free account + key
 ├── automation/
 │   ├── repurpose.py           ← THE core engine
+│   ├── hero.py                ← draws each post's header picture (inline SVG)
 │   ├── queue.py               ← schedule builder
 │   ├── run_daily.py           ← dispatcher / cron entry point
 │   ├── seo.py                 ← free keyword mining (Google Suggest)

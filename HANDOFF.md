@@ -59,6 +59,9 @@ content/drafts/*.md                one article, YAML front matter + prose
         │        │                  blog.html, telegram.md, linkedin.txt,
         │        │                  threads.txt, instagram_carousel.txt, ...
         │        └─ content/out/<slug>/
+        │        (blog.html gets a header picture from automation/hero.py:
+        │         drawn from title + tags, same output every run;
+        │         `hero: off` in a draft's front matter skips it)
         │
         ├─ automation/cards.py      renders instagram_carousel.txt to PNG slides
         │        └─ content/cards/<slug>/slide-N.png   (must be committed)
