@@ -49,9 +49,11 @@ longest.
 
 Setup check, for a path from launch flop to capture flop:
 
-- Required arrival time = T_clk - T_setup - T_skew
+- Required arrival time = T_clk - T_setup + T_skew
 - Actual arrival time = T_clk-to-Q + T_logic + T_wire
 - Slack = required - actual, and it must be >= 0
+
+Here T_skew is the capture clock arrival minus the launch clock arrival, so a late capture clock is positive skew.
 
 Hold check, for the same path:
 
@@ -98,10 +100,11 @@ skew.
 - Setup slack = (1.0 - 0.1) - (0.12 + 0.6) = 0.18 ns, passing
 - Hold slack = (0.12 + 0.6) - 0.05 = 0.67 ns, passing easily
 
-Now make the logic faster, 0.02 ns. Setup slack is 0.76 ns, great. Hold slack is
-0.04 ns, and you just failed.
+Now make the logic faster, 0.02 ns, and let the capture clock arrive 0.15 ns
+late. Setup slack = (1.0 - 0.1 + 0.15) - (0.12 + 0.02) = 0.91 ns, great. Hold
+slack = (0.12 + 0.02) - (0.05 + 0.15) = -0.06 ns, and you just failed.
 
-That is the entire setup-versus-hold tradeoff in one number.
+Setup got easier and hold broke, which is the whole tradeoff in two numbers.
 
 ## What to do next
 

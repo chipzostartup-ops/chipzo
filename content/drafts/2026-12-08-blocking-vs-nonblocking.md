@@ -14,7 +14,7 @@ date: 2026-12-08
 - Non-blocking assignment (`<=`) schedules the update for the end of the current time step
 - Use non-blocking for sequential logic: `always @(posedge clk)`
 - Use blocking for combinational logic: `always @*`
-- Mixing them in one always block can produce simulation-synthesis mismatch
+- Blocking assignments on signals that other clocked blocks read cause races and simulation-synthesis mismatch
 - The classic two-flop swap is the example to memorise
 
 ## What blocking actually does
@@ -60,16 +60,16 @@ If you use blocking in a sequential block, the order of statements changes the h
 
 ## Where people get caught
 
-The most common mistake is mixing both in one block:
+The most common mistake is using a blocking assignment on a signal that another clocked block reads:
 
 ```verilog
-always @(posedge clk) begin
-  temp = a & b;   // blocking
-  q <= temp;      // non-blocking
-end
+always @(posedge clk) a = d;    // blocking
+always @(posedge clk) q <= a;   // reads a
 ```
 
-This often simulates correctly but infers an extra combinational path or a different flop count than intended. Some tools warn; many do not.
+Both blocks trigger on the same edge. If the first runs first, `q` gets the new `a`; if the second runs first, `q` gets the old `a`. The simulator is allowed to pick either, while the synthesized hardware always behaves like the old value. That is a race and a simulation-synthesis mismatch. Some tools warn; many do not.
+
+A local temporary such as `temp = a & b; q <= temp;` inside a single clocked block is legal and synthesizes fine, as long as `temp` is not read anywhere else.
 
 The second mistake is using `<=` in a combinational block. It can hide a sensitivity-list bug and produce latches or simulation-order surprises.
 
@@ -77,7 +77,7 @@ The second mistake is using `<=` in a combinational block. It can hide a sensiti
 
 Say this:
 
-"Blocking updates immediately and is used for combinational logic. Non-blocking schedules the update at the end of the time step and is used for sequential logic, because it models a flop sampling all inputs at the edge. Mixing them creates order-dependent simulation and possible synthesis mismatch. The classic example is a two-flop shift register, where `c <= a` must see the old `a`."
+"Blocking updates immediately and is used for combinational logic. Non-blocking schedules the update at the end of the time step and is used for sequential logic, because it models a flop sampling all inputs at the edge. Blocking assignments on signals read by other clocked blocks create order-dependent simulation and a possible synthesis mismatch. The classic example is a two-flop shift register, where `c <= a` must see the old `a`."
 
 Then write the two versions of the swap on the board. That is the whole answer.
 

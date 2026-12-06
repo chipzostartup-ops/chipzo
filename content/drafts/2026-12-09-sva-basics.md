@@ -23,7 +23,7 @@ An immediate assertion is a statement inside a procedural block. It checks a con
 
 ```systemverilog
 always @(posedge clk) begin
-  assert (req |-> !ack) else $error("req and ack at the same time");
+  assert (!(req && ack)) else $error("req and ack at the same time");
 end
 ```
 

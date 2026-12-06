@@ -33,11 +33,11 @@ The backlog at the end of the burst is:
 
 **depth = B - (R × T)**
 
-If the writer and reader are in the same clock domain and the reader drains one word per cycle, this simplifies to:
+If the writer sends one word per cycle and the reader drains one word every N cycles, the reader removes B / N words during a burst of B cycles, so:
 
-**depth = B - T**
+**depth = B - (B / N) = B × (1 - 1/N)**
 
-where T is the number of cycles the burst lasts.
+If the reader keeps up with the writer (N = 1), the backlog is zero and you only need a small margin.
 
 That is the number the FIFO must hold without overflowing. Add margin for latency and for the fact that real traffic is not perfectly regular.
 

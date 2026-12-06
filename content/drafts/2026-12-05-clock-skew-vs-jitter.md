@@ -14,7 +14,7 @@ date: 2026-12-05
 - Jitter is a temporal difference: one clock edge moves from cycle to cycle
 - Skew is largely predictable and can be designed around; jitter is statistical and always eats margin
 - Useful skew deliberately delays a clock to fix setup or hold, but it can break the next path
-- Both appear in the timing equations, but jitter is the one that hits setup and hold in opposite directions
+- Both appear in the timing equations, but skew pushes setup and hold in opposite directions, while jitter eats margin from both
 - The interview answer is one sentence plus one waveform
 
 ## One sentence that separates them
@@ -29,7 +29,7 @@ The distinction matters because you fix them differently. Skew is a physical lay
 
 For a launch flop and a capture flop, skew changes the effective clock period.
 
-If the capture clock arrives **late**, the data has less time to arrive before the capture edge. That hurts setup. If the capture clock arrives **early**, the data can race through too quickly and corrupt the previous value. That hurts hold.
+If the capture clock arrives **late**, the data has more time to arrive before the capture edge. That helps setup, but data launched at the same edge can now race through and corrupt the value being captured. That hurts hold. If the capture clock arrives **early**, the data has less time to arrive. That hurts setup, and it helps hold.
 
 So the same skew can be good for one check and bad for the other. This is why "is skew bad?" is a bad interview answer. The correct answer is: it depends on which edge and which path.
 
@@ -53,7 +53,7 @@ A good interview answer mentions that useful skew must be validated across all p
 
 Say this:
 
-"Skew is a spatial difference in clock arrival between flops. Jitter is a temporal variation of the same edge over time. Skew can be predicted and sometimes used deliberately; jitter is statistical and always reduces margin. In timing, late capture skew hurts setup and early capture skew hurts hold, while jitter is subtracted for setup and added for hold."
+"Skew is a spatial difference in clock arrival between flops. Jitter is a temporal variation of the same edge over time. Skew can be predicted and sometimes used deliberately; jitter is statistical and always reduces margin. In timing, late capture skew helps setup but hurts hold, and early capture skew hurts setup but helps hold, while jitter is subtracted for setup and added for hold."
 
 Then draw two flops, one clock tree with a delay difference, and a second waveform where the edge wobbles. That is enough to show you understand it.
 
