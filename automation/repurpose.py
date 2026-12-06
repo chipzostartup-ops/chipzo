@@ -19,6 +19,7 @@ Source file format (front matter is optional but recommended):
     hook: 90% of VLSI interviews start with this question.
     cta: Save this for your next interview.
     tags: sta, timing, interview
+    hero: off          (optional: skip the generated header picture)
     ---
 
     ## What setup time actually means
@@ -50,6 +51,7 @@ from common import (  # noqa: E402
     write_json,
     write_text,
 )
+from hero import hero_html  # noqa: E402
 from links import cached as cached_url  # noqa: E402
 
 PLATFORM_FILES = [
@@ -328,6 +330,11 @@ def build_blog(meta: dict, sec: dict, cfg: dict) -> str:
     # jump break after the first paragraph for Blogger
     body_html = body_html.replace("</p>", "</p>\n<!-- more -->", 1)
 
+    # Header picture under the title. The blog's cards and the top of the post
+    # use it. Put "hero: off" in a draft's front matter to leave it out.
+    hero_off = str(meta.get("hero", "")).strip().lower() in {"off", "none", "no", "false"}
+    hero = "" if hero_off or "<svg" in body_html else hero_html(meta)
+
     toc_items = "".join(
         f'<li><a href="#{slugify(h)}">{htmllib.escape(h)}</a></li>' for h in sec["headings"][:12]
     )
@@ -393,6 +400,7 @@ padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px}}
 <article>
 <p class="meta">{brand['name']} · {htmllib.escape(meta['keyword'])}</p>
 <h1>{htmllib.escape(meta['title'])}</h1>
+{hero}
 {toc}
 {body_html}
 <div class="cta">
