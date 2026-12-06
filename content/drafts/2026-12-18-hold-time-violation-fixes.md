@@ -43,7 +43,7 @@ violating path until the data arrives late enough.
 Other options exist:
 
 - **Resize or swap cells** on the short path to slower variants, often higher Vt
-- **Add skew deliberately** by delaying the capture clock, which borrows time from the next stage
+- **Add skew deliberately** by delaying the launch clock or pulling the capture clock earlier, which adds hold margin here and takes margin from neighbouring paths on the same flops
 - **Rewire the path** so the data goes through more logic, when the design allows it
 
 Always fix hold after clock tree synthesis. Before CTS the clocks are ideal, so the tool would insert

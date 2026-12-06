@@ -12,7 +12,7 @@ date: 2026-12-22
 
 - Most Verilog bugs are legal code that describes the wrong hardware
 - Incomplete assignments in combinational blocks create unintended latches
-- Mixing blocking and non-blocking assignments causes simulation and synthesis mismatches
+- Blocking assignments in clocked logic cause races and simulation and synthesis mismatches
 - Missing signals in a sensitivity list make simulation differ from the synthesised circuit
 - Width mismatches silently truncate or extend values
 - Lint tools catch most of these before simulation does
@@ -59,8 +59,8 @@ synthesis. If your RTL depends on a delay, it will not behave the same in the ne
 
 Say this:
 
-"The mistakes I watch for are unintended latches from incomplete assignments, mixing blocking and
-non-blocking, incomplete sensitivity lists, width mismatches, multiple drivers, missing resets and
+"The mistakes I watch for are unintended latches from incomplete assignments, blocking assignments in
+clocked logic, incomplete sensitivity lists, width mismatches, multiple drivers, missing resets and
 non-synthesisable constructs. I run lint early and compare RTL and gate-level simulation to catch the
 rest."
 

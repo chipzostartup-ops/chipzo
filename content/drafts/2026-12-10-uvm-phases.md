@@ -11,7 +11,7 @@ date: 2026-12-10
 ## Key takeaways
 
 - `build` runs top-down, so a parent creates and configures a child before the child exists
-- `connect` runs bottom-up, so every port already has a component on the other side
+- `connect` runs bottom-up, so each child has finished its own wiring before its parent connects to it
 - `run` is the only phase that consumes simulation time; the other eight are functions that finish in zero time
 - `run` never ends by itself; it ends when every raised **objection** has been dropped
 - `extract`, `check` and `report` run after time stops, which is why scoreboard checks belong there
@@ -61,7 +61,7 @@ If you call `super.build_phase(phase)` and then create children, the parent exis
 
 `build` goes top-down because a child cannot be configured before it is created, and the component that knows the configuration is usually the parent. The test sets a virtual interface or a config object in its own `build_phase`, and the driver picks it up later in the same phase because the test is above the driver.
 
-`connect` goes bottom-up because a connection needs both ends to exist. If `connect` ran top-down, a parent could try to connect to a child that had not been connected yet, or a monitor could publish before its analysis port was wired.
+`connect` goes bottom-up so that each child has finished wiring its own ports and exports before its parent connects to them. Every component already exists once `build` is over, so this is about which connections are complete, not about which objects exist. If `connect` ran top-down, a parent could connect to a child whose own wiring was not finished yet.
 
 This is the single most useful sentence to remember: **build creates, connect wires**. Almost every "my driver has a null virtual interface" bug is a component created in the wrong phase or a `uvm_config_db::set` issued after the `get`.
 
@@ -97,9 +97,9 @@ Modern UVM also has a runtime domain with `pre_reset`, `reset`, `configure`, `ma
 
 Say this:
 
-"UVM has nine standard phases: build, connect, end_of_elaboration, start_of_simulation, run, extract, check, report and final. Build is top-down so parents can create and configure children. Connect is bottom-up so both ends of a port exist. Only run is a task and consumes time. Run ends when all objections are dropped, so a missing drop shows up as a hang or timeout. Final checks belong in check_phase, after time has stopped."
+"UVM has nine standard phases: build, connect, end_of_elaboration, start_of_simulation, run, extract, check, report and final. Build is top-down so parents can create and configure children. Connect is bottom-up so each child is wired before its parent connects to it. Only run is a task and consumes time. Run ends when all objections are dropped, so a missing drop shows up as a hang or timeout. Final checks belong in check_phase, after time has stopped."
 
-If they ask for the order, write it out. If they ask why connect is bottom-up, the answer is "because the child must exist before the parent can wire to it".
+If they ask for the order, write it out. If they ask why connect is bottom-up, the answer is "because each child finishes its own connections before its parent connects to it".
 
 ## What to do next
 

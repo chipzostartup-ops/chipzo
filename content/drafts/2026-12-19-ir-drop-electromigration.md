@@ -15,7 +15,7 @@ date: 2026-12-19
 - Static IR drop uses average current, and dynamic IR drop uses switching bursts
 - Electromigration is metal wearing out because high current density moves atoms
 - IR drop is a performance problem today, and electromigration is a reliability problem over years
-- Both are fixed in the grid, by widening, adding stripes or vias, and spreading switching
+- Both are fixed in the metal, by widening wires, adding stripes or vias, and cutting the current
 
 ## IR drop
 
@@ -68,7 +68,7 @@ Say this:
 "IR drop is the voltage lost across grid resistance, and it slows cells so it shows up as timing
 failures. I check static drop for weak spots and dynamic drop for switching bursts. Electromigration is
 metal damage from high current density, which is a lifetime issue. Both are fixed by strengthening the
-grid and lowering current."
+metal and lowering current."
 
 ## What to do next
 

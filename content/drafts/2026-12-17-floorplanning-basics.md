@@ -65,8 +65,8 @@ position and orientation deserve more thought than the cells around them.
 Place macros near the logic that talks to them, and turn them so their pin side faces that logic. A memory
 rotated so its pins face a wall of neighbouring macros creates a routing detour that no optimiser fixes.
 
-Leave a **halo** or keep-out margin around each macro. The halo is not wasted area; it is where the router
-will place the pins and the buffers that connect to the macro. Designs that skip halos look dense and
+Leave a **halo** or keep-out margin around each macro. The halo is not wasted area; it keeps standard cells
+away from the macro edge so the router has room to reach the macro pins. Designs that skip halos look dense and
 route badly.
 
 Avoid long, narrow channels between macros. A channel narrower than a few routing tracks becomes a

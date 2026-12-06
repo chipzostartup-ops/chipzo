@@ -56,8 +56,9 @@ never read an empty location.
 
 ## Sizing
 
-Depth depends on the burst length, the two clock rates and the synchroniser latency. It is common to
-round up to a power of two so the Gray logic stays simple.
+Depth depends on the burst length, the two clock rates and the synchroniser latency. Round up to a
+power of two: a standard Gray pointer only changes one bit at the wrap from the last count back to zero
+when the depth is a power of two.
 
 ## How to answer in an interview
 

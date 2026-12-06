@@ -32,8 +32,8 @@ the idle power is tiny, limited to leakage.
 ## Where the power goes
 
 Power appears at the switching moment. During the transition both transistors are briefly partly on, and
-a **short-circuit current** flows. The output capacitance also has to be charged and discharged, which
-takes energy from the supply on every transition.
+a **short-circuit current** flows. The output capacitance also has to be charged and discharged. The
+supply pays C times V squared each time the output rises, and all of it ends up as heat over the full rise and fall.
 
 That is the basis of the dynamic power formula: activity factor times capacitance times voltage squared
 times frequency. It is why lowering voltage is the strongest power lever, since it appears squared.

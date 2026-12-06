@@ -69,5 +69,5 @@ only where I can justify them, and I check for unconstrained paths so nothing pa
 
 ## What to do next
 
-Write an SDC for a design with one 500 MHz clock and a 2 ns external delay on each side. Then run a
+Write an SDC for a design with one 500 MHz clock (a 2 ns period) and a 0.5 ns external delay on each side. Then run a
 check for unconstrained endpoints and see which ones remain.
