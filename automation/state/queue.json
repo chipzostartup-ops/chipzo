@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T03:28:23+00:00",
+  "updated_at": "2026-12-06T11:22:37+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1724,11 +1724,11 @@
       "platform": "blog",
       "file": "content/out/ir-drop-electromigration/blog.html",
       "scheduled_at": "2026-12-06T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-06T11:22:37+00:00"
     },
     {
       "id": "ir-drop-electromigration:instagram_carousel",
@@ -1737,11 +1737,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/ir-drop-electromigration/instagram_carousel.txt",
       "scheduled_at": "2026-12-06T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-06T11:22:37+00:00"
     },
     {
       "id": "ir-drop-electromigration:linkedin",
@@ -1750,11 +1750,11 @@
       "platform": "linkedin",
       "file": "content/out/ir-drop-electromigration/linkedin.txt",
       "scheduled_at": "2026-12-06T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-06T11:22:37+00:00"
     },
     {
       "id": "ir-drop-electromigration:telegram",
@@ -1763,10 +1763,10 @@
       "platform": "telegram",
       "file": "content/out/ir-drop-electromigration/telegram.md",
       "scheduled_at": "2026-12-06T16:00:00+05:30",
-      "status": "pending",
+      "status": "failed",
       "manual": false,
-      "attempts": 0,
-      "last_error": "",
+      "attempts": 1,
+      "last_error": "Telegram network error: [Errno 104] Connection reset by peer",
       "sent_at": ""
     },
     {
@@ -1776,11 +1776,11 @@
       "platform": "threads",
       "file": "content/out/ir-drop-electromigration/threads.txt",
       "scheduled_at": "2026-12-06T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-06T11:22:37+00:00"
     },
     {
       "id": "fifo-depth-calculation:whatsapp",
