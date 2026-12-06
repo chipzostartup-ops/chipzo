@@ -10,6 +10,7 @@ Then put that address + any free SMTP account in config.json.
 
 from __future__ import annotations
 
+import html as htmllib
 import mimetypes
 import re
 import smtplib
@@ -105,7 +106,8 @@ def send_post(html_file: str | Path, cfg: dict | None = None, full_page: bool = 
     if marker in raw:
         start = raw.index(marker) + len(marker)
         end = raw.index("</title>", start)
-        title = raw[start:end].split("|")[0].strip()
+        # The <title> is HTML-escaped (&quot; and friends); the post title must not be.
+        title = htmllib.unescape(raw[start:end].split("|")[0].strip())
 
     html_body = raw if full_page else extract_fragment(raw)
     send(title, html_body, cfg)

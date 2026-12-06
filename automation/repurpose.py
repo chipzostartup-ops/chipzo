@@ -391,7 +391,7 @@ padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px}}
 <body>
 <main>
 <article>
-<p class="meta">{brand['name']} · {meta['date']} · {htmllib.escape(meta['keyword'])}</p>
+<p class="meta">{brand['name']} · {htmllib.escape(meta['keyword'])}</p>
 <h1>{htmllib.escape(meta['title'])}</h1>
 {toc}
 {body_html}
