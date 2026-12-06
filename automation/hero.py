@@ -137,31 +137,92 @@ def topic_tags(tags: list[str]) -> list[str]:
 
 def label_size(lines: list[str]) -> int:
     """Font size that fits the longest line inside the die."""
-    longest = max(len(line) for line in lines)
+    longest = max(1, max(len(line) for line in lines))
     return max(18, min(44, int(112 / (longest * 0.64))))
 
 
+MIN_LABEL = 24  # smallest chip print size that still reads on a blog card
+
+# Long tags that engineers shorten, so the chip can print them large.
+SHORT_FORMS = {
+    "verification": ["DV"],
+    "physical-design": ["PD"],
+    "floorplanning": ["FLOOR", "PLAN"],
+    "standard-cell": ["STD", "CELL"],
+    "electromigration": ["EM"],
+    "coverage": ["COV"],
+}
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
+
+
+def _tag_lines(tag: str) -> list[str]:
+    return SHORT_FORMS.get(tag.lower()) or tag.upper().split("-")[:2]
+
+
+def _where(tag: str, text: str) -> int:
+    """Where a tag shows up in already-normalised text: as whole words ('hold' in
+    'hold time'), or as the initials of consecutive words ('cts' in 'clock tree
+    synthesis'). Whole words only, so 'sta' does not match 'stage'. -1 if absent."""
+    key = _norm(tag)
+    if not key:
+        return -1
+    at = f" {text} ".find(f" {key} ")
+    if at >= 0:
+        return at
+    words = text.split()
+    if " " not in key and 2 <= len(key) <= 5:
+        for i in range(len(words) - len(key) + 1):
+            if "".join(word[0] for word in words[i : i + len(key)]) == key:
+                return len(" ".join(words[:i])) + (1 if i else 0)
+    return -1
+
+
+def _versus(topics: list[str], title: str) -> list[str] | None:
+    """'Setup Time vs Hold Time' -> ['SETUP', 'HOLD']: one word for each side, as long
+    as each side has a tag of its own and the pair still prints large enough."""
+    sides = re.split(r"\s+vs\.?\s+", split_title(title)[0], maxsplit=1, flags=re.I)
+    if len(sides) != 2:
+        return None
+    left, right = _norm(sides[0]), _norm(sides[1])
+    lines: list[str] = []
+    for side, other in ((left, right), (right, left)):
+        own = [t for t in topics if _where(t, side) >= 0 and _where(t, other) < 0 and len(_tag_lines(t)) == 1]
+        if not own:
+            return None
+        lines.append(_tag_lines(min(own, key=lambda t: _where(t, side)))[0])
+    if lines[0] == lines[1] or label_size(lines) < MIN_LABEL:
+        return None
+    return lines
+
+
 def chip_label(tags: list[str], title: str, keyword: str) -> list[str]:
-    """The word(s) printed on the chip: a tag that appears in the title, and among
-    those the one that can be printed largest (short or two short words)."""
+    """The word(s) printed on the chip. In order of preference:
+    1. a 'X vs Y' title prints both sides;
+    2. the first tag the title itself mentions, if it prints large enough to read
+       (long ones use their short form: DV, PD, STD CELL);
+    3. otherwise the shortest tag, which prints biggest."""
     topics = (topic_tags(tags) or ["vlsi"])[:5]
-    haystack = f"{title} {keyword}".lower().replace("-", " ")
+    pair = _versus(topics, title)
+    if pair:
+        return pair
+
+    text = f"{_norm(title)} {_norm(keyword)}"
+    mentioned = [(_where(t, text), -label_size(_tag_lines(t)), t) for t in topics]
+    readable = [m for m in mentioned if m[0] >= 0 and -m[1] >= MIN_LABEL]
+    if readable:
+        return _tag_lines(min(readable)[2])
 
     def size_of(tag: str) -> int:
-        return label_size(tag.upper().split("-")[:2])
+        return label_size(_tag_lines(tag))
 
-    in_title = [t for t in topics if t.lower().replace("-", " ") in haystack]
-    best_in_title = max(in_title, key=size_of, default=None)
     best_any = max(topics, key=size_of)
-    # A long word like METASTABILITY prints too small to read; a short, relevant
-    # tag (SVA, UVM, ASIC) makes a better cover than a tiny exact match.
-    if best_in_title and size_of(best_in_title) >= 28:
-        best = best_in_title
-    elif size_of(best_any) >= 35:
-        best = best_any
-    else:
-        best = best_in_title or best_any
-    return best.upper().split("-")[:2]
+    if size_of(best_any) >= 35:
+        return _tag_lines(best_any)
+    in_title = [t for _, _, t in mentioned if _where(t, text) >= 0]
+    return _tag_lines(max(in_title, key=size_of, default=best_any))
 
 
 # ------------------------------------------------------------------- art ----
