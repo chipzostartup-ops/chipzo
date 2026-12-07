@@ -265,3 +265,17 @@ body:not(.item) #cz-ad-article,body:not(.item) #cz-ad-after{display:none}
   .cz-nav-in{gap:2px;padding:0 10px}
   .cz-logo img{width:126px;height:42px}
 }
+
+/* header pictures drawn in the old green palette (posts up to 7 December 2026) */
+:is(.cz-article,.cz-cover) [fill="#0a1110" i]{fill:#082B55}
+:is(.cz-article,.cz-cover) [stroke="#0a1110" i]{stroke:#082B55}
+:is(.cz-article,.cz-cover) [fill="#121c1a" i]{fill:#07549B}
+:is(.cz-article,.cz-cover) [stroke="#121c1a" i]{stroke:#07549B}
+:is(.cz-article,.cz-cover) [fill="#00b884" i]{fill:#FF7900}
+:is(.cz-article,.cz-cover) [stroke="#00b884" i]{stroke:#FF7900}
+:is(.cz-article,.cz-cover) [fill="#f5b84b" i]{fill:#5CB3FF}
+:is(.cz-article,.cz-cover) [stroke="#f5b84b" i]{stroke:#5CB3FF}
+:is(.cz-article,.cz-cover) [fill="#e8f1ee" i]{fill:#FFFFFF}
+:is(.cz-article,.cz-cover) [stroke="#e8f1ee" i]{stroke:#FFFFFF}
+:is(.cz-article,.cz-cover) [fill="#9db3ad" i]{fill:#A9C3E3}
+:is(.cz-article,.cz-cover) [stroke="#9db3ad" i]{stroke:#A9C3E3}

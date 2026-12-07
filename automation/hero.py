@@ -23,12 +23,12 @@ import sys
 from pathlib import Path
 
 W, H = 1200, 630
-BG = "#0A1110"
-PANEL = "#121C1A"
-ACCENT = "#00b884"
-AMBER = "#F5B84B"
-TEXT = "#E8F1EE"
-MUTED = "#9DB3AD"
+BG = "#082B55"
+PANEL = "#07549B"
+ACCENT = "#FF7900"
+AMBER = "#5CB3FF"  # second trace colour
+TEXT = "#FFFFFF"
+MUTED = "#A9C3E3"
 
 LEFT_X = 60  # text column
 LEFT_W = 640
@@ -418,10 +418,10 @@ def main() -> int:
         cells = []
         for path in drafts:
             meta = _load_meta(path)
-            cells.append(f'<figure style="margin:0"><figcaption style="color:#9DB3AD;font:13px monospace;margin:0 0 6px">{esc(meta["slug"])}</figcaption>{hero_html(meta)}</figure>')
+            cells.append(f'<figure style="margin:0"><figcaption style="color:#64748B;font:13px monospace;margin:0 0 6px">{esc(meta["slug"])}</figcaption>{hero_html(meta)}</figure>')
         page = (
             '<!doctype html><meta charset="utf-8"><title>hero preview</title>'
-            '<body style="margin:0;padding:24px;background:#0B1020;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">'
+            '<body style="margin:0;padding:24px;background:#F5F8FC;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">'
             + "".join(cells)
         )
         Path(args.preview).write_text(page, encoding="utf-8")
