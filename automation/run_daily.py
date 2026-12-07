@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from channels import blogger, buffer, email_brevo, gmail_bulk, meta, telegram  # noqa: E402
 import links  # noqa: E402
+from labels import labels_for  # noqa: E402
 from common import (  # noqa: E402
     DRAFTS,
     ROOT,
@@ -138,7 +139,8 @@ def dispatch(item: dict, cfg: dict) -> None:
     elif item["platform"] == "telegram":
         telegram.send(text, cfg)
     elif item["platform"] == "blog":
-        blogger.send_post(path, cfg)
+        manifest = read_json(ROOT / "content" / "out" / item["slug"] / "manifest.json", {}) or {}
+        blogger.send_post(path, cfg, labels=labels_for(manifest.get("tags")))
     elif item["platform"] == "facebook":
         meta.fb_post(text, cfg=cfg)
     elif item["platform"] == "email":

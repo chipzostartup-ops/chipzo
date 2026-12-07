@@ -32,6 +32,11 @@ jobs:
       SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
       SMTP_FROM: ${{ secrets.SMTP_FROM }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      # Optional: with these the blog post is created through the Blogger API
+      # and carries labels. Without them it goes by email, unlabelled.
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -45,7 +50,7 @@ jobs:
       - name: Check secrets
         run: |
           core="TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID SMTP_HOST SMTP_USER SMTP_PASSWORD"
-          extra="BLOGGER_EMAIL SMTP_PORT SMTP_FROM BUFFER_API_KEY"
+          extra="BLOGGER_EMAIL SMTP_PORT SMTP_FROM BUFFER_API_KEY BLOGGER_CLIENT_ID BLOGGER_CLIENT_SECRET BLOGGER_REFRESH_TOKEN"
           missing=0
           for name in $core; do
             if [ -z "${!name}" ]; then

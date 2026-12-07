@@ -95,8 +95,18 @@ def send(subject: str, html_body: str, cfg: dict | None = None, images: list[str
         raise RuntimeError(f"SMTP send failed: {exc}") from exc
 
 
-def send_post(html_file: str | Path, cfg: dict | None = None, full_page: bool = False) -> None:
-    """Publish a generated blog.html. The <title> tag becomes the post title."""
+def send_post(
+    html_file: str | Path,
+    cfg: dict | None = None,
+    full_page: bool = False,
+    labels: list[str] | None = None,
+) -> None:
+    """Publish a generated blog.html. The <title> tag becomes the post title.
+
+    With Blogger API credentials the post is created through the API so it can
+    carry labels. Without them, or if the token is rejected, it goes by email
+    exactly as before (no labels).
+    """
     cfg = cfg or load_config()
     path = Path(html_file)
     raw = path.read_text(encoding="utf-8")
@@ -110,6 +120,20 @@ def send_post(html_file: str | Path, cfg: dict | None = None, full_page: bool = 
         title = htmllib.unescape(raw[start:end].split("|")[0].strip())
 
     html_body = raw if full_page else extract_fragment(raw)
+
+    from channels import blogger_api  # imported here so email-only setups never need it
+
+    if blogger_api.configured(cfg):
+        try:
+            token = blogger_api.access_token(cfg)
+        except RuntimeError as exc:
+            # Nothing has been created yet, so falling back cannot duplicate the post.
+            print(f"          (Blogger API unavailable, publishing by email without labels: {exc})")
+        else:
+            # Past this point a failure is raised, not retried by email: the
+            # request may have reached Blogger, and a second copy is worse than a retry.
+            blogger_api.insert(token, title, html_body, labels or [], cfg)
+            return
     send(title, html_body, cfg)
 
 
