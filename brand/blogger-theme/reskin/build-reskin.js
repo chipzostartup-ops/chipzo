@@ -126,6 +126,19 @@ replaceBetween('scripts', '<!-- Main Scripts -->', '<!-- Overlay and Back To Top
 // 11. Dead Google+ button: its undeclared namespace makes the file invalid XML.
 t = t.replace(/ *<g:plusone [^>]*>/g, '');
 
+// 12. AdSense readiness: empty the old template's third-party ad stubs and demo text.
+for (const id of ['HTML1', 'HTML2', 'HTML5', 'HTML16', 'HTML17']) {
+  const s = once(id, `<b:widget id='${id}'`);
+  const e = t.indexOf('</b:widget>', s);
+  const content = /(<b:widget-setting name='content'><!\[CDATA\[)[\s\S]*?(\]\]><\/b:widget-setting>)/;
+  const block = t.slice(s, e);
+  if (!content.test(block)) throw new Error(`${id}: content setting not found`);
+  t = t.slice(0, s) + block.replace(content, '$1$2').replace("visible='true'", "visible='false'") + t.slice(e);
+}
+
+// 13. Policy pages now live on this blog; update the old template menus too.
+t = t.replace(/https:\/\/chipzostartup\.blogspot\.com(\/p\/(?:disclaimer|terms-and-conditions)\.html)/g, 'https://chipzovlsi.blogspot.com$1');
+
 fs.writeFileSync(output, t, 'utf8');
 
 // Report
