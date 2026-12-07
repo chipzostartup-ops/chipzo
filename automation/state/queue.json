@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T11:36:02+00:00",
+  "updated_at": "2026-12-07T19:59:06+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2036,11 +2036,11 @@
       "platform": "blog",
       "file": "content/out/standard-cell-library/blog.html",
       "scheduled_at": "2026-12-08T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T19:59:06+00:00"
     },
     {
       "id": "standard-cell-library:instagram_carousel",
@@ -2049,11 +2049,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/standard-cell-library/instagram_carousel.txt",
       "scheduled_at": "2026-12-08T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T19:59:06+00:00"
     },
     {
       "id": "standard-cell-library:linkedin",
@@ -2062,11 +2062,11 @@
       "platform": "linkedin",
       "file": "content/out/standard-cell-library/linkedin.txt",
       "scheduled_at": "2026-12-08T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T19:59:06+00:00"
     },
     {
       "id": "standard-cell-library:telegram",
@@ -2075,11 +2075,11 @@
       "platform": "telegram",
       "file": "content/out/standard-cell-library/telegram.md",
       "scheduled_at": "2026-12-08T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T19:59:06+00:00"
     },
     {
       "id": "standard-cell-library:threads",
@@ -2088,11 +2088,11 @@
       "platform": "threads",
       "file": "content/out/standard-cell-library/threads.txt",
       "scheduled_at": "2026-12-08T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T19:59:06+00:00"
     },
     {
       "id": "antenna-effect:blog",
