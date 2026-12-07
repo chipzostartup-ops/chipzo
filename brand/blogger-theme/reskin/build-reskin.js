@@ -9,7 +9,7 @@ const path = require('path');
 
 const here = __dirname;
 const input = process.argv[2] || path.join(here, '..', 'backup-original-theme-2026-12-03.xml');
-const output = process.argv[3] || path.join(here, '..', 'chipzo-reskin.xml');
+const output = process.argv[3] || path.join(here, '..', 'chipzo-premium-theme.xml');
 const part = f => fs.readFileSync(path.join(here, f), 'utf8').replace(/\r\n/g, '\n');
 
 let t = fs.readFileSync(input, 'utf8').replace(/\r\n/g, '\n');
@@ -40,12 +40,12 @@ t = t.replace(ga, m => (seen++ === 0 ? m : ''));
 
 // 2. Viewport: allow pinch zoom.
 t = t.replace("<meta content='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1' name='viewport'/>",
-  "<meta content='width=device-width, initial-scale=1' name='viewport'/>\n    <meta content='#0B1020' name='theme-color'/>");
+  "<meta content='width=device-width, initial-scale=1' name='viewport'/>\n    <meta content='#07549B' name='theme-color'/>");
 
-// 3. Fonts: drop Space Grotesk / Open Sans / Font Awesome, load Inter + JetBrains Mono.
+// 3. Fonts: drop Space Grotesk / Open Sans / Font Awesome, load Fira Sans.
 replaceBetween('fonts', "<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk", "/>",
   "<link href='https://fonts.googleapis.com' rel='preconnect'/>\n<link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>\n" +
-  "<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap' rel='stylesheet'/>");
+  "<link href='https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>");
 const openSans = /\s*<!-- Google Fonts -->\s*<link href='\/\/fonts\.googleapis\.com\/css\?family=Open\+Sans[^>]*\/>/;
 if (!openSans.test(t)) throw new Error('Open Sans link not found');
 t = t.replace(openSans, '');
@@ -88,6 +88,33 @@ insertBefore('top chrome', '<!-- Theme Options -->', part('chrome-top.xml') + '\
   t = t.slice(0, s) + part('blog-main.xml').trim() + t.slice(e);
 }
 
+// 8b. Sidebar: Popular Posts and Categories widgets move into the visible sidebar.
+{
+  const take = id => {
+    const s = once(id, `<b:widget id='${id}'`);
+    const e = t.indexOf('</b:widget>', s) + '</b:widget>'.length;
+    const block = t.slice(s, e);
+    t = t.slice(0, s) + t.slice(e);
+    return block;
+  };
+  // The original template limited Categories to its demo labels, so it listed nothing.
+  const only = "<b:widget-setting name='showType'>USER_SELECTED</b:widget-setting>";
+  const all = "<b:widget-setting name='showType'>ALL</b:widget-setting>";
+  const l = once('Label3 settings', "<b:widget id='Label3'");
+  const k = t.indexOf(only, l);
+  if (k < 0 || k > t.indexOf('</b:widget>', l)) throw new Error('Label3 showType not found');
+  t = t.slice(0, k) + all + t.slice(k + only.length);
+  const side = part('sidebar.xml').replace('%%POPULAR%%', () => take('PopularPosts2')).replace('%%LABELS%%', () => take('Label3'));
+  insertBefore('sidebar', '<!-- Sidebar Wrapper -->', side);
+}
+
+// 8c. Homepage meta description, only when Blogger's own setting is empty.
+{
+  const marker = "<b:include data='blog' name='all-head-content'/>";
+  const i = once('head', marker) + marker.length;
+  t = t.slice(0, i) + "\n    <b:if cond='data:view.isHomepage and !data:view.description'><meta content='CHIPZO: VLSI jobs, semiconductor internships, walk-in drives and career resources for ECE students and engineers.' name='description'/></b:if>" + t.slice(i);
+}
+
 // 9. CTA band + footer before the old footer strip (kept: menu links + template credit).
 insertBefore('bottom chrome', '<!-- Footer Wrapper -->', part('chrome-bottom.xml') + '\n');
 
@@ -95,6 +122,9 @@ insertBefore('bottom chrome', '<!-- Footer Wrapper -->', part('chrome-bottom.xml
 replaceBetween('scripts', '<!-- Main Scripts -->', '<!-- Overlay and Back To Top -->',
   "<!-- Chipzo scripts -->\n<button aria-label='Back to top' id='cz-top' type='button'>&#8593;</button>\n" +
   '<script>\n//<![CDATA[\n' + part('chipzo.js') + '\n//]]>\n</script>\n', { keepEnd: true });
+
+// 11. Dead Google+ button: its undeclared namespace makes the file invalid XML.
+t = t.replace(/ *<g:plusone [^>]*>/g, '');
 
 fs.writeFileSync(output, t, 'utf8');
 

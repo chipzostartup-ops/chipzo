@@ -2,22 +2,36 @@
               <b:if cond='data:view.isSingleItem'>
                 <b:loop values='data:posts' var='post'>
                   <article class='cz-post'>
-                    <div class='cz-post-hero'>
+                    <header class='cz-post-head'>
+                      <nav aria-label='Breadcrumb' class='cz-crumbs'>
+                        <a expr:href='data:blog.homepageUrl'>Home</a>
+                        <b:if cond='data:post.labels'><b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><a expr:href='data:label.url'><data:label.name/></a></b:if></b:loop></b:if>
+                        <span aria-current='page'><data:post.title/></span>
+                      </nav>
                       <b:if cond='data:post.labels'>
-                        <div class='cz-labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url'><data:label.name/></a></b:loop></div>
+                        <div class='cz-labels'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div>
                       </b:if>
                       <h1 class='cz-title' id='cz-title'><data:post.title/></h1>
                       <b:if cond='not data:view.isPage'>
-                        <div class='cz-meta-line'><data:post.date/> · <span id='cz-readtime'>5 min read</span></div>
+                        <div class='cz-meta-line'><span><data:post.date/></span><b:if cond='data:post.author.name'><span>By <data:post.author.name/></span></b:if><span id='cz-readtime'></span></div>
                       </b:if>
-                    </div>
+                    </header>
+                    <dl class='cz-facts' hidden='hidden' id='cz-facts'></dl>
                     <div class='cz-article post-body' id='cz-article'><data:post.body/></div>
                     <b:if cond='not data:view.isPage'>
                       <div class='cz-share' id='cz-share'></div>
+                      <b:if cond='data:post.author.aboutMe'>
+                        <div class='cz-author'>
+                          <b:if cond='data:post.author.authorPhoto.url'><img expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.url' height='56' loading='lazy' width='56'/></b:if>
+                          <div><b><data:post.author.name/></b><p><data:post.author.aboutMe/></p></div>
+                        </div>
+                      </b:if>
                       <section class='cz-related' hidden='hidden' id='cz-related'>
-                        <h2>Keep reading</h2>
+                        <h2>Related posts</h2>
                         <div class='cz-related-grid' id='cz-related-grid'></div>
                       </section>
+                      <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BlogPosting&quot;,&quot;mainEntityOfPage&quot;:&quot;<data:post.url.canonical.jsonEscaped/>&quot;,&quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;datePublished&quot;:&quot;<data:post.date.iso8601.jsonEscaped/>&quot;<b:if cond='data:post.featuredImage'>,&quot;image&quot;:&quot;<data:post.featuredImage.jsonEscaped/>&quot;</b:if>,&quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;<data:post.author.name.jsonEscaped/>&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;Chipzo&quot;}}</script>
+                      <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BreadcrumbList&quot;,&quot;itemListElement&quot;:[{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:1,&quot;name&quot;:&quot;Home&quot;,&quot;item&quot;:&quot;<data:blog.homepageUrl.jsonEscaped/>&quot;},<b:if cond='data:post.labels'><b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'>{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:2,&quot;name&quot;:&quot;<data:label.name.jsonEscaped/>&quot;,&quot;item&quot;:&quot;<data:label.url.jsonEscaped/>&quot;},{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:3,</b:if></b:loop><b:else/>{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:2,</b:if>&quot;name&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;item&quot;:&quot;<data:post.url.canonical.jsonEscaped/>&quot;}]}</script>
                     </b:if>
                     <div class='blog-post-comments cz-comments'>
                       <b:include data='post' name='commentPicker'/>
@@ -25,68 +39,33 @@
                   </article>
                 </b:loop>
               <b:else/>
-                <div class='cz-layout'>
-                <div class='cz-main'>
-                <div class='cz-sec-head'>
-                  <h2><b:if cond='data:view.isSearch'><b:if cond='data:view.search.label'>Topic: <data:view.search.label/><b:else/>Results for “<data:view.search.query/>”</b:if><b:else/>Latest deep dives</b:if></h2>
-                  <span>// fresh from the fab</span>
-                </div>
-                <div class='cz-empty' hidden='hidden' id='cz-empty'>Nothing here yet. Try another search or <a expr:href='data:blog.homepageUrl'>browse everything</a>.</div>
-                <div class='cz-grid'>
-                  <b:loop index='i' values='data:posts' var='post'>
-                    <div expr:class='(data:i == 0 and data:view.isHomepage) ? &quot;cz-card cz-reveal featured&quot; : &quot;cz-card cz-reveal&quot;'>
-                      <div class='cz-cover'>
-                        <svg class='cz-wave' preserveAspectRatio='none' viewBox='0 0 400 60'><path d='M0 50 H40 V10 H90 V50 H140 V10 H190 V50 H240 V10 H290 V50 H340 V10 H400' fill='none' stroke='#F5F7FA' stroke-width='2'/></svg>
-                      </div>
-                      <div class='cz-card-body'>
-                        <span class='cz-tag'>VLSI</span><b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><span class='cz-tag'><data:label.name/></span></b:if></b:loop>
-                        <h3><a expr:href='data:post.url'><data:post.title/></a></h3>
-                        <p class='cz-snip'><data:post.snippets.short/></p>
-                        <div class='cz-foot'><span><data:post.date/></span><span class='cz-go'>Read &#8594;</span></div>
-                      </div>
-                      <template class='cz-src'><data:post.body/></template>
-                    </div>
-                  </b:loop>
-                </div>
-                <div class='cz-pager'>
-                  <b:if cond='data:newerPageUrl'><a class='cz-btn cz-btn-ghost' expr:href='data:newerPageUrl'>&#8592; Newer</a></b:if>
-                  <b:if cond='data:olderPageUrl'><a class='cz-btn cz-btn-primary' expr:href='data:olderPageUrl'>Older posts &#8594;</a></b:if>
-                </div>
-                </div>
-                <aside class='cz-side'>
-                  <section class='cz-widget cz-join'>
-                    <h3>Join the community</h3>
-                    <p>New posts land on Telegram first. Ask questions, share your interview experience, help the next fresher.</p>
-                    <a class='cz-btn cz-btn-primary' href='https://t.me/chipzostartup' rel='noopener' target='_blank'>Join Telegram &#8594;</a>
-                    <a class='cz-btn cz-btn-ghost' href='/p/interview-bank.html'>Free Interview Bank</a>
-                  </section>
-                  <section class='cz-widget'>
-                    <h3>Recent posts</h3>
-                    <ul class='cz-recent' id='cz-recent'><li class='cz-muted'>Loading&#8230;</li></ul>
-                  </section>
-                  <section class='cz-widget'>
-                    <h3>Topics</h3>
-                    <ul class='cz-topic-list'>
-                      <li><a data-q='STA' href='/search?q=STA'>Timing &amp; STA <span class='cz-n'></span></a></li>
-                      <li><a data-q='clock domain crossing' href='/search?q=clock+domain+crossing'>Clock domain crossing <span class='cz-n'></span></a></li>
-                      <li><a data-q='RTL' href='/search?q=RTL'>RTL design <span class='cz-n'></span></a></li>
-                      <li><a data-q='verification' href='/search?q=verification'>Verification <span class='cz-n'></span></a></li>
-                      <li><a data-q='physical design' href='/search?q=physical+design'>Physical design <span class='cz-n'></span></a></li>
-                      <li><a data-q='DFT' href='/search?q=DFT'>DFT &amp; test <span class='cz-n'></span></a></li>
-                      <li><a data-q='interview' href='/search?q=interview'>Interview prep <span class='cz-n'></span></a></li>
-                    </ul>
-                  </section>
-                  <section class='cz-widget'>
-                    <h3>Follow Chipzo</h3>
-                    <div class='cz-follow'>
-                      <a href='https://t.me/chipzostartup' rel='noopener' target='_blank'>Telegram</a>
-                      <a href='https://www.youtube.com/@chipzostartup' rel='noopener' target='_blank'>YouTube</a>
-                      <a href='https://www.instagram.com/chipzostartup/' rel='noopener' target='_blank'>Instagram</a>
-                      <a href='https://www.threads.com/@chipzostartup' rel='noopener' target='_blank'>Threads</a>
-                      <a href='https://x.com/chipzostartup' rel='noopener' target='_blank'>X</a>
-                    </div>
-                  </section>
-                </aside>
+                <div class='cz-list'>
+                  <b:if cond='data:view.isHomepage'>
+                    <h2 class='cz-list-title'>Latest posts</h2>
+                  <b:else/>
+                    <h1 class='cz-list-title'><b:if cond='data:view.isSearch'><b:if cond='data:view.search.label'><data:view.search.label/><b:else/>Results for “<data:view.search.query/>”</b:if><b:else/>Posts</b:if></h1>
+                  </b:if>
+                  <div class='cz-empty' hidden='hidden' id='cz-empty'>Nothing is posted here yet. Try a search, or <a expr:href='data:blog.homepageUrl'>go to the home page</a>.</div>
+                  <div class='cz-grid'>
+                    <b:loop values='data:posts' var='post'>
+                      <article class='cz-card'>
+                        <div aria-hidden='true' class='cz-cover'></div>
+                        <div class='cz-card-body'>
+                          <b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><span class='cz-tag'><data:label.name/></span></b:if></b:loop>
+                          <span class='cz-all-labels' hidden='hidden'><b:loop values='data:post.labels' var='label'><i><data:label.name/></i></b:loop></span>
+                          <h3><a expr:href='data:post.url'><data:post.title/></a></h3>
+                          <ul class='cz-facts-mini'></ul>
+                          <p class='cz-snip'><data:post.snippets.short/></p>
+                          <div class='cz-foot'><span><data:post.date/></span><span class='cz-more'>Read more</span></div>
+                        </div>
+                        <template class='cz-src'><data:post.body/></template>
+                      </article>
+                    </b:loop>
+                  </div>
+                  <nav aria-label='Pages' class='cz-pager'>
+                    <b:if cond='data:newerPageUrl'><a class='cz-btn cz-btn-outline' expr:href='data:newerPageUrl'>Newer posts</a></b:if>
+                    <b:if cond='data:olderPageUrl'><a class='cz-btn cz-btn-primary' expr:href='data:olderPageUrl'>Older posts</a></b:if>
+                  </nav>
                 </div>
               </b:if>
               <b:include name='messagesJs'/>

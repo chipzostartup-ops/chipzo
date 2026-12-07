@@ -1,52 +1,91 @@
-<!-- Chipzo re-skin: header, hero and topics -->
-<div id='cz-progress'></div>
-<div class='cz-bg-grid'></div>
-<div class='cz-glow g1'></div>
-<div class='cz-glow g2'></div>
+<!-- Chipzo: header, hero and categories -->
+<a class='cz-skip' href='#content-wrapper'>Skip to content</a>
 <header class='cz-nav'>
   <div class='cz-wrap cz-nav-in'>
-    <a class='cz-logo' expr:href='data:blog.homepageUrl'><span class='cz-mark'>C</span><span>chipzo<small>VLSI · EXPLAINED</small></span></a>
-    <button aria-label='Menu' class='cz-menu-toggle' onclick='document.querySelector(&quot;.cz-links&quot;).classList.toggle(&quot;open&quot;)' type='button'>&#9776;</button>
-    <nav class='cz-links'>
+    <a class='cz-logo' expr:href='data:blog.homepageUrl'><img alt='Chipzo - Where Silicon Careers Start' height='52' src='https://blogger.googleusercontent.com/img/a/AVvXsEiL6F_Ox0bhiDAkkBISvojwiBT_cMVhsQ2_cQz6odBOQjX4ENyDBa58H7GMhoeecY2jA7zUJiIw74-R7JFYc2quxT5pKmEAhFGVn0orn-8LZmcpA_B1tI84Q351knfEorNELBZgplADXqumzalKBxcoR4k1ybBfBznkTUXkFs0AYFyP3MBpWM7oQVLLo1g=s360' width='156'/></a>
+    <nav aria-label='Main' class='cz-links' id='cz-menu'>
       <a expr:href='data:blog.homepageUrl'>Home</a>
-      <a href='/search/label/Interview%20Questions'>Interview Q&amp;A</a>
-      <a href='/search?q=STA'>STA</a>
-      <a href='/search?q=clock+domain+crossing'>CDC</a>
-      <a href='/search?q=verification'>Verification</a>
-      <a href='/search?q=physical+design'>Physical Design</a>
-      <a href='/search?q=DFT'>DFT</a>
-      <a class='cz-btn cz-btn-primary' href='/p/interview-bank.html'>Free Interview Bank</a>
+      <a href='/search/label/Jobs'>Latest Jobs</a>
+      <a href='/search/label/VLSI%20Jobs'>VLSI Jobs</a>
+      <a href='/search/label/Internship'>Internship</a>
+      <a href='/search/label/Walk-in'>Walk-in Drives</a>
+      <a href='/search/label/Freshers'>Freshers</a>
+      <a href='/search/label/Career'>Career Resources</a>
+      <a href='/p/about-chipzo.html'>About Us</a>
     </nav>
+    <button aria-controls='cz-searchbar' aria-expanded='false' aria-label='Search' class='cz-icon-btn' id='cz-search-toggle' type='button'><svg viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg></button>
+    <button aria-controls='cz-menu' aria-expanded='false' aria-label='Menu' class='cz-icon-btn' id='cz-menu-toggle' type='button'><svg viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'/></svg></button>
+  </div>
+  <div class='cz-searchbar' hidden='hidden' id='cz-searchbar'>
+    <form action='/search' class='cz-wrap cz-search' method='get' role='search'>
+      <input aria-label='Search Chipzo' name='q' placeholder='Search jobs, companies, topics' type='search'/>
+      <button type='submit'>Search</button>
+    </form>
   </div>
 </header>
 
+<div class='cz-wrap cz-ad cz-ad-top'>
+  <b:section class='cz-ad-slot' id='cz-ad-header' name='Ad: below header' showaddelement='yes'/>
+</div>
+
 <b:if cond='data:view.isHomepage'>
 <section class='cz-hero'>
-  <svg class='cz-chip c1' fill='none' viewBox='0 0 100 100'><rect height='56' rx='8' stroke='#00E5A0' stroke-width='2' width='56' x='22' y='22'/><rect height='24' rx='3' stroke='#00E5A0' width='24' x='38' y='38'/><path d='M34 22V8M50 22V8M66 22V8M34 92V78M50 92V78M66 92V78M22 34H8M22 50H8M22 66H8M92 34H78M92 50H78M92 66H78' stroke='#00E5A0' stroke-width='2'/></svg>
-  <svg class='cz-chip c2' fill='none' viewBox='0 0 100 100'><rect height='56' rx='8' stroke='#FFB020' stroke-width='2' width='56' x='22' y='22'/><path d='M34 22V8M50 22V8M66 22V8M34 92V78M50 92V78M66 92V78M22 34H8M22 50H8M22 66H8M92 34H78M92 50H78M92 66H78' stroke='#FFB020' stroke-width='2'/></svg>
-  <span class='cz-pill'><span class='cz-dot'></span>NEW POSTS EVERY WEEK · FREE FOREVER</span>
-  <h1>Crack your <span class='cz-grad'>VLSI interview</span>, one concept at a time:<span class='cz-typed-line'><span class='cz-typed' id='cz-typed'>setup &amp; hold</span></span></h1>
-  <p class='cz-sub'>Clear, interview-ready explanations of STA, CDC, RTL, verification and physical design. Written for freshers, without the gatekeeping.</p>
-  <div class='cz-ctas'>
-    <a class='cz-btn cz-btn-primary' href='/p/interview-bank.html'>Get the free Interview Bank &#8594;</a>
-    <a class='cz-btn cz-btn-ghost' href='https://t.me/chipzostartup' rel='noopener' target='_blank'>Join the Telegram channel</a>
-  </div>
-  <form action='/search' class='cz-search' method='get' role='search'>
-    <input aria-label='Search the blog' name='q' placeholder='Search: hold time, async FIFO, UVM phases...'/>
-    <button type='submit'>Search</button>
-  </form>
-  <div class='cz-stats'>
-    <div class='cz-stat'><b id='cz-count'>23</b><span>Deep-dive posts</span></div>
-    <div class='cz-stat'><b>5</b><span>Core tracks</span></div>
-    <div class='cz-stat'><b>&#8377;0</b><span>Cost to you</span></div>
+  <div class='cz-wrap cz-hero-in'>
+    <div class='cz-hero-copy'>
+      <h1>Where Your Silicon Career Begins</h1>
+      <p>Discover the latest VLSI jobs, semiconductor internships, walk-in drives and career opportunities.</p>
+      <div class='cz-ctas'>
+        <a class='cz-btn cz-btn-primary' href='/search/label/Jobs'>Explore Latest Jobs</a>
+        <a class='cz-btn cz-btn-outline' href='/search/label/Internship'>Explore Internships</a>
+      </div>
+      <form action='/search' class='cz-search' method='get' role='search'>
+        <input aria-label='Search Chipzo' name='q' placeholder='Try: physical design, STA, internship' type='search'/>
+        <button type='submit'>Search</button>
+      </form>
+    </div>
+    <svg aria-hidden='true' class='cz-die' viewBox='0 0 420 340'>
+      <g class='t-blue'><path d='M120 120H70L40 90H12M120 160H20M300 190H360L390 220H410M300 230H345L372 257V300M190 70V40L160 10M270 270V300L295 325H340'/></g>
+      <g class='t-orange'><path d='M120 200H80L50 230H14M120 240H92L62 270V305M300 110H350L380 80H408M300 150H402M230 70V30H270M170 270V328'/></g>
+      <g class='pads-blue'><circle cx='12' cy='90' r='6'/><circle cx='20' cy='160' r='6'/><circle cx='410' cy='220' r='6'/><circle cx='372' cy='300' r='6'/><circle cx='160' cy='10' r='6'/><circle cx='340' cy='325' r='6'/></g>
+      <g class='pads-orange'><circle cx='14' cy='230' r='6'/><circle cx='62' cy='305' r='6'/><circle cx='408' cy='80' r='6'/><circle cx='402' cy='150' r='6'/><circle cx='270' cy='30' r='6'/><circle cx='170' cy='328' r='6'/></g>
+      <rect class='pkg' height='200' rx='20' width='180' x='120' y='70'/>
+      <rect class='die' height='116' rx='8' width='108' x='156' y='112'/>
+      <path class='cells' d='M172 130h30v22h-30zM212 130h36v10h-36zM212 148h36v28h-36zM172 160h30v48h-30zM212 184h14v24h-14zM234 184h14v24h-14z'/>
+      <circle class='pin1' cx='140' cy='90' r='6'/>
+    </svg>
   </div>
 </section>
-<div class='cz-wrap cz-tiles'>
-  <a class='cz-tile' data-q='STA' href='/search?q=STA'><i style='--c:#00E5A0'>STA</i><b>Timing &amp; STA</b><small>Setup, hold, skew, OCV</small><span class='cz-n'></span></a>
-  <a class='cz-tile' data-q='clock domain crossing' href='/search?q=clock+domain+crossing'><i style='--c:#5ef3ff'>CDC</i><b>Clock domains</b><small>Synchronizers, FIFOs</small><span class='cz-n'></span></a>
-  <a class='cz-tile' data-q='RTL' href='/search?q=RTL'><i style='--c:#FFB020'>RTL</i><b>RTL design</b><small>Verilog, coding, power</small><span class='cz-n'></span></a>
-  <a class='cz-tile' data-q='verification' href='/search?q=verification'><i style='--c:#7c5cff'>DV</i><b>Verification</b><small>SystemVerilog, UVM, SVA</small><span class='cz-n'></span></a>
-  <a class='cz-tile' data-q='physical design' href='/search?q=physical+design'><i style='--c:#ff6b8b'>PD</i><b>Physical design</b><small>Floorplan, CTS, signoff</small><span class='cz-n'></span></a>
-  <a class='cz-tile' data-q='DFT' href='/search?q=DFT'><i style='--c:#4da3ff'>DFT</i><b>DFT &amp; test</b><small>Scan, ATPG, faults</small><span class='cz-n'></span></a>
-</div>
+
+<section aria-labelledby='cz-cat-h' class='cz-wrap cz-section'>
+  <h2 id='cz-cat-h'>Browse by category</h2>
+  <div class='cz-cats'>
+    <a href='/search/label/VLSI%20Jobs'><svg viewBox='0 0 24 24'><rect height='12' width='12' x='6' y='6'/><path d='M9 6V2M15 6V2M9 22v-4M15 22v-4M6 9H2M6 15H2M22 9h-4M22 15h-4'/></svg>VLSI Jobs</a>
+    <a href='/search/label/RTL'><svg viewBox='0 0 24 24'><path d='M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16'/></svg>RTL Design</a>
+    <a href='/search/label/Physical%20Design'><svg viewBox='0 0 24 24'><path d='M3 3h18v18H3zM3 10h11V3M14 10v11M14 15h7'/></svg>Physical Design</a>
+    <a href='/search/label/Verification'><svg viewBox='0 0 24 24'><path d='M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8 12l3 3 5-6'/></svg>Design Verification</a>
+    <a href='/search/label/DFT'><svg viewBox='0 0 24 24'><path d='M3 12h4l2-6 4 12 2-6h6'/></svg>DFT Jobs</a>
+    <a href='/search/label/STA'><svg viewBox='0 0 24 24'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l3 2M9 2h6'/></svg>STA Jobs</a>
+    <a href='/search/label/Internship'><svg viewBox='0 0 24 24'><path d='M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6'/></svg>Semiconductor Internships</a>
+    <a href='/search/label/Walk-in'><svg viewBox='0 0 24 24'><path d='M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z'/><circle cx='12' cy='10' r='2.500'/></svg>Walk-in Drives</a>
+    <a href='/search/label/Freshers'><svg viewBox='0 0 24 24'><path d='M12 22V11M12 11C12 6 8 4 4 4c0 5 3 7 8 7zM12 14c0-4 3-6 8-6 0 4-3 6-8 6z'/></svg>Freshers Jobs</a>
+    <a href='/search/label/Experienced'><svg viewBox='0 0 24 24'><path d='M3 8h18v12H3zM9 8V4h6v4M3 13h18'/></svg>Experienced Jobs</a>
+  </div>
+</section>
+
+<section aria-labelledby='cz-jobs-h' class='cz-wrap cz-section'>
+  <div class='cz-head'><h2 id='cz-jobs-h'>Latest jobs</h2><a href='/search/label/Jobs'>See all jobs</a></div>
+  <div class='cz-feed' data-empty='No job openings are posted yet. New ones are announced on Telegram first.' data-feed='Jobs' data-kind='job'></div>
+</section>
+
+<section aria-labelledby='cz-int-h' class='cz-band-intern'>
+  <div class='cz-wrap cz-section'>
+    <div class='cz-head'><h2 id='cz-int-h'>Semiconductor internships</h2><a href='/search/label/Internship'>See all internships</a></div>
+    <div class='cz-feed' data-empty='No internships are posted yet. New ones are announced on Telegram first.' data-feed='Internship' data-kind='intern'></div>
+  </div>
+</section>
+
+<section aria-labelledby='cz-walk-h' class='cz-wrap cz-section'>
+  <div class='cz-head'><h2 id='cz-walk-h'>Walk-in drives</h2><a href='/search/label/Walk-in'>See all walk-ins</a></div>
+  <div class='cz-feed' data-empty='No walk-in drives are posted yet. New ones are announced on Telegram first.' data-feed='Walk-in' data-kind='walkin'></div>
+</section>
 </b:if>

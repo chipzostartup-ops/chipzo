@@ -1,0 +1,31 @@
+      <!-- Chipzo sidebar -->
+      <aside class='cz-side'>
+        <section class='cz-widget'>
+          <h2>Search</h2>
+          <form action='/search' class='cz-search' method='get' role='search'>
+            <input aria-label='Search Chipzo' name='q' placeholder='Search Chipzo' type='search'/>
+            <button type='submit'>Go</button>
+          </form>
+        </section>
+        <div class='cz-ad'><b:section class='cz-ad-slot' id='cz-ad-side' name='Ad: sidebar' showaddelement='yes'/></div>
+        <b:section class='cz-side-sec' id='cz-popular' name='Sidebar: popular posts' showaddelement='yes'>
+%%POPULAR%%
+        </b:section>
+        <section class='cz-widget'>
+          <h2>Recent posts</h2>
+          <ul class='cz-recent' id='cz-recent'><li>Loading&#8230;</li></ul>
+        </section>
+        <b:section class='cz-side-sec' id='cz-categories' name='Sidebar: categories' showaddelement='yes'>
+%%LABELS%%
+        </b:section>
+        <section class='cz-widget cz-follow-box'>
+          <h2>Follow CHIPZO</h2>
+          <div class='cz-follow'>
+            <a href='https://t.me/chipzostartup' rel='noopener' target='_blank'>Telegram</a>
+            <a href='https://www.youtube.com/@chipzostartup' rel='noopener' target='_blank'>YouTube</a>
+            <a href='https://www.instagram.com/chipzostartup/' rel='noopener' target='_blank'>Instagram</a>
+            <a href='https://www.threads.com/@chipzostartup' rel='noopener' target='_blank'>Threads</a>
+            <a href='https://x.com/chipzostartup' rel='noopener' target='_blank'>X</a>
+          </div>
+        </section>
+      </aside>

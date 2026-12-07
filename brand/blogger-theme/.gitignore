@@ -2,3 +2,5 @@
 # from. Keep them out of this public repository; back them up privately.
 backup-*.xml
 chipzo-reskin.xml
+chipzo-premium-theme.xml
+*.zip
