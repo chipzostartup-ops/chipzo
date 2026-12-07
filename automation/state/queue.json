@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T19:29:01+00:00",
+  "updated_at": "2026-12-07T03:36:28+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1867,11 +1867,11 @@
       "platform": "blog",
       "file": "content/out/async-fifo-gray-pointers/blog.html",
       "scheduled_at": "2026-12-07T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T03:36:28+00:00"
     },
     {
       "id": "async-fifo-gray-pointers:instagram_carousel",
@@ -1880,11 +1880,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/async-fifo-gray-pointers/instagram_carousel.txt",
       "scheduled_at": "2026-12-07T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T03:36:28+00:00"
     },
     {
       "id": "async-fifo-gray-pointers:linkedin",
@@ -1893,11 +1893,11 @@
       "platform": "linkedin",
       "file": "content/out/async-fifo-gray-pointers/linkedin.txt",
       "scheduled_at": "2026-12-07T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T03:36:28+00:00"
     },
     {
       "id": "async-fifo-gray-pointers:telegram",
@@ -1906,11 +1906,11 @@
       "platform": "telegram",
       "file": "content/out/async-fifo-gray-pointers/telegram.md",
       "scheduled_at": "2026-12-07T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T03:36:28+00:00"
     },
     {
       "id": "async-fifo-gray-pointers:threads",
@@ -1919,11 +1919,11 @@
       "platform": "threads",
       "file": "content/out/async-fifo-gray-pointers/threads.txt",
       "scheduled_at": "2026-12-07T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-07T03:36:28+00:00"
     },
     {
       "id": "digest:2026-12-07",
