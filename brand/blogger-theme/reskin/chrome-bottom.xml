@@ -1,0 +1,55 @@
+<!-- Chipzo re-skin: learning paths, CTA band and footer -->
+<b:if cond='data:view.isHomepage'>
+<div class='cz-wrap cz-learn'>
+  <div class='cz-sec-head'><h2>Start learning</h2><span>// pick a path, read in order</span></div>
+  <div class='cz-paths'>
+    <a class='cz-path' data-q='setup hold' href='/search?q=setup+hold'><em class='lv b'>Beginner</em><b>Timing basics</b><small>Setup time, hold time, skew and jitter: the base of every STA question.</small><span class='cz-n'></span></a>
+    <a class='cz-path' data-q='FIFO' href='/search?q=FIFO'><em class='lv i'>Intermediate</em><b>CDC and FIFOs</b><small>Synchronizers, metastability, Gray pointers and FIFO depth.</small><span class='cz-n'></span></a>
+    <a class='cz-path' data-q='UVM' href='/search?q=UVM'><em class='lv a'>Advanced</em><b>Verification: SV and UVM</b><small>Assertions, coverage, constrained random and UVM phases.</small><span class='cz-n'></span></a>
+    <a class='cz-path' data-q='physical design' href='/search?q=physical+design'><em class='lv a'>Advanced</em><b>Physical design</b><small>Floorplanning, CTS, IR drop, antenna rules and signoff checks.</small><span class='cz-n'></span></a>
+  </div>
+  <div class='cz-sec-head'><h2>Free resources</h2><span>// no sign-up</span></div>
+  <div class='cz-res'>
+    <a href='/p/interview-bank.html'><b>Interview Bank</b><small>Questions with answers, by topic</small></a>
+    <a href='/search?q=resume'><b>Resume guide</b><small>What to put and what to cut</small></a>
+    <a href='/search?q=30-day'><b>30-day plan</b><small>Four weeks of interview prep</small></a>
+    <a href='https://t.me/chipzostartup' rel='noopener' target='_blank'><b>Telegram channel</b><small>Every new post, first</small></a>
+    <a href='https://www.youtube.com/@chipzostartup' rel='noopener' target='_blank'><b>YouTube Shorts</b><small>One concept in 60 seconds</small></a>
+  </div>
+</div>
+</b:if>
+<div class='cz-wrap'>
+  <section class='cz-band cz-reveal'>
+    <div>
+      <h2>The free VLSI Interview Bank.<br/><span class='cz-grad'>Answered the way interviewers want.</span></h2>
+      <p>RTL, verification, STA, physical design and DFT questions with answers, compiled one topic at a time. Telegram gets every new post first.</p>
+    </div>
+    <div class='cz-ctas'>
+      <a class='cz-btn cz-btn-primary' href='/p/interview-bank.html'>Get it free &#8594;</a>
+      <a class='cz-btn cz-btn-ghost' href='https://t.me/chipzostartup' rel='noopener' target='_blank'>Join Telegram</a>
+    </div>
+  </section>
+</div>
+<footer class='cz-footer'>
+  <div class='cz-wrap cz-footer-in'>
+    <div>
+      <a class='cz-logo' expr:href='data:blog.homepageUrl'><span class='cz-mark'>C</span><span>chipzo<small>VLSI · EXPLAINED</small></span></a>
+      <p>VLSI interview prep for freshers: RTL, verification, STA, physical design and DFT, explained without the gatekeeping.</p>
+    </div>
+    <div class='cz-footer-col'>
+      <b>Learn</b>
+      <a href='/search/label/Interview%20Questions'>Interview Q&amp;A</a>
+      <a href='/search?q=STA'>Timing &amp; STA</a>
+      <a href='/search?q=verification'>Verification</a>
+      <a href='/search?q=physical+design'>Physical design</a>
+      <a href='/p/interview-bank.html'>Interview Bank</a>
+    </div>
+    <div class='cz-footer-col'>
+      <b>Community</b>
+      <a href='https://t.me/chipzostartup' rel='noopener' target='_blank'>Telegram</a>
+      <a href='https://www.youtube.com/@chipzostartup' rel='noopener' target='_blank'>YouTube</a>
+      <a href='https://www.instagram.com/chipzostartup/' rel='noopener' target='_blank'>Instagram</a>
+      <a href='https://x.com/chipzostartup' rel='noopener' target='_blank'>X</a>
+    </div>
+  </div>
+</footer>

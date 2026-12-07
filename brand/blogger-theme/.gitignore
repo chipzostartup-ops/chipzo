@@ -1,0 +1,4 @@
+# Full theme files contain the third-party SoraTemplates theme the blog started
+# from. Keep them out of this public repository; back them up privately.
+backup-*.xml
+chipzo-reskin.xml

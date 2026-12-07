@@ -1,0 +1,52 @@
+<!-- Chipzo re-skin: header, hero and topics -->
+<div id='cz-progress'></div>
+<div class='cz-bg-grid'></div>
+<div class='cz-glow g1'></div>
+<div class='cz-glow g2'></div>
+<header class='cz-nav'>
+  <div class='cz-wrap cz-nav-in'>
+    <a class='cz-logo' expr:href='data:blog.homepageUrl'><span class='cz-mark'>C</span><span>chipzo<small>VLSI · EXPLAINED</small></span></a>
+    <button aria-label='Menu' class='cz-menu-toggle' onclick='document.querySelector(&quot;.cz-links&quot;).classList.toggle(&quot;open&quot;)' type='button'>&#9776;</button>
+    <nav class='cz-links'>
+      <a expr:href='data:blog.homepageUrl'>Home</a>
+      <a href='/search/label/Interview%20Questions'>Interview Q&amp;A</a>
+      <a href='/search?q=STA'>STA</a>
+      <a href='/search?q=clock+domain+crossing'>CDC</a>
+      <a href='/search?q=verification'>Verification</a>
+      <a href='/search?q=physical+design'>Physical Design</a>
+      <a href='/search?q=DFT'>DFT</a>
+      <a class='cz-btn cz-btn-primary' href='/p/interview-bank.html'>Free Interview Bank</a>
+    </nav>
+  </div>
+</header>
+
+<b:if cond='data:view.isHomepage'>
+<section class='cz-hero'>
+  <svg class='cz-chip c1' fill='none' viewBox='0 0 100 100'><rect height='56' rx='8' stroke='#00E5A0' stroke-width='2' width='56' x='22' y='22'/><rect height='24' rx='3' stroke='#00E5A0' width='24' x='38' y='38'/><path d='M34 22V8M50 22V8M66 22V8M34 92V78M50 92V78M66 92V78M22 34H8M22 50H8M22 66H8M92 34H78M92 50H78M92 66H78' stroke='#00E5A0' stroke-width='2'/></svg>
+  <svg class='cz-chip c2' fill='none' viewBox='0 0 100 100'><rect height='56' rx='8' stroke='#FFB020' stroke-width='2' width='56' x='22' y='22'/><path d='M34 22V8M50 22V8M66 22V8M34 92V78M50 92V78M66 92V78M22 34H8M22 50H8M22 66H8M92 34H78M92 50H78M92 66H78' stroke='#FFB020' stroke-width='2'/></svg>
+  <span class='cz-pill'><span class='cz-dot'></span>NEW POSTS EVERY WEEK · FREE FOREVER</span>
+  <h1>Crack your <span class='cz-grad'>VLSI interview</span>, one concept at a time:<span class='cz-typed-line'><span class='cz-typed' id='cz-typed'>setup &amp; hold</span></span></h1>
+  <p class='cz-sub'>Clear, interview-ready explanations of STA, CDC, RTL, verification and physical design. Written for freshers, without the gatekeeping.</p>
+  <div class='cz-ctas'>
+    <a class='cz-btn cz-btn-primary' href='/p/interview-bank.html'>Get the free Interview Bank &#8594;</a>
+    <a class='cz-btn cz-btn-ghost' href='https://t.me/chipzostartup' rel='noopener' target='_blank'>Join the Telegram channel</a>
+  </div>
+  <form action='/search' class='cz-search' method='get' role='search'>
+    <input aria-label='Search the blog' name='q' placeholder='Search: hold time, async FIFO, UVM phases...'/>
+    <button type='submit'>Search</button>
+  </form>
+  <div class='cz-stats'>
+    <div class='cz-stat'><b id='cz-count'>23</b><span>Deep-dive posts</span></div>
+    <div class='cz-stat'><b>5</b><span>Core tracks</span></div>
+    <div class='cz-stat'><b>&#8377;0</b><span>Cost to you</span></div>
+  </div>
+</section>
+<div class='cz-wrap cz-tiles'>
+  <a class='cz-tile' data-q='STA' href='/search?q=STA'><i style='--c:#00E5A0'>STA</i><b>Timing &amp; STA</b><small>Setup, hold, skew, OCV</small><span class='cz-n'></span></a>
+  <a class='cz-tile' data-q='clock domain crossing' href='/search?q=clock+domain+crossing'><i style='--c:#5ef3ff'>CDC</i><b>Clock domains</b><small>Synchronizers, FIFOs</small><span class='cz-n'></span></a>
+  <a class='cz-tile' data-q='RTL' href='/search?q=RTL'><i style='--c:#FFB020'>RTL</i><b>RTL design</b><small>Verilog, coding, power</small><span class='cz-n'></span></a>
+  <a class='cz-tile' data-q='verification' href='/search?q=verification'><i style='--c:#7c5cff'>DV</i><b>Verification</b><small>SystemVerilog, UVM, SVA</small><span class='cz-n'></span></a>
+  <a class='cz-tile' data-q='physical design' href='/search?q=physical+design'><i style='--c:#ff6b8b'>PD</i><b>Physical design</b><small>Floorplan, CTS, signoff</small><span class='cz-n'></span></a>
+  <a class='cz-tile' data-q='DFT' href='/search?q=DFT'><i style='--c:#4da3ff'>DFT</i><b>DFT &amp; test</b><small>Scan, ATPG, faults</small><span class='cz-n'></span></a>
+</div>
+</b:if>

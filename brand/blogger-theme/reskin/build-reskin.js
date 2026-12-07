@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+// Builds the re-skinned Blogger theme from the original template.
+// Every section and widget of the original stays in place (so Blogger keeps
+// rendering them); only CSS, scripts and the visible chrome are replaced.
+//
+//   node build-reskin.js [original.xml] [output.xml]
+const fs = require('fs');
+const path = require('path');
+
+const here = __dirname;
+const input = process.argv[2] || path.join(here, '..', 'backup-original-theme-2026-12-03.xml');
+const output = process.argv[3] || path.join(here, '..', 'chipzo-reskin.xml');
+const part = f => fs.readFileSync(path.join(here, f), 'utf8').replace(/\r\n/g, '\n');
+
+let t = fs.readFileSync(input, 'utf8').replace(/\r\n/g, '\n');
+
+function once(label, find) {
+  const i = t.indexOf(find);
+  if (i < 0) throw new Error(`${label}: marker not found`);
+  if (t.indexOf(find, i + 1) >= 0) throw new Error(`${label}: marker found more than once`);
+  return i;
+}
+function insertBefore(label, marker, text) {
+  const i = once(label, marker);
+  t = t.slice(0, i) + text + t.slice(i);
+}
+function replaceBetween(label, start, end, replacement, { keepEnd = false } = {}) {
+  const s = once(label + ' start', start);
+  const e = t.indexOf(end, s + start.length);
+  if (e < 0) throw new Error(`${label}: end marker not found`);
+  t = t.slice(0, s) + replacement + t.slice(keepEnd ? e : e + end.length);
+}
+
+// 1. Google Analytics was included twice: keep the first copy only.
+const ga = /\s*<!-- Google tag \(gtag\.js\) -->\s*<script async='async' src='https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-NVD5ZQE6D9'\/>\s*<script>[\s\S]*?<\/script>/g;
+const gaBlocks = t.match(ga) || [];
+if (gaBlocks.length < 1) throw new Error('GA block not found');
+let seen = 0;
+t = t.replace(ga, m => (seen++ === 0 ? m : ''));
+
+// 2. Viewport: allow pinch zoom.
+t = t.replace("<meta content='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1' name='viewport'/>",
+  "<meta content='width=device-width, initial-scale=1' name='viewport'/>\n    <meta content='#0B1020' name='theme-color'/>");
+
+// 3. Fonts: drop Space Grotesk / Open Sans / Font Awesome, load Inter + JetBrains Mono.
+replaceBetween('fonts', "<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk", "/>",
+  "<link href='https://fonts.googleapis.com' rel='preconnect'/>\n<link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>\n" +
+  "<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap' rel='stylesheet'/>");
+const openSans = /\s*<!-- Google Fonts -->\s*<link href='\/\/fonts\.googleapis\.com\/css\?family=Open\+Sans[^>]*\/>/;
+if (!openSans.test(t)) throw new Error('Open Sans link not found');
+t = t.replace(openSans, '');
+t = t.replace(/\s*<link href='https:\/\/stackpath\.bootstrapcdn\.com\/font-awesome\/4\.7\.0\/css\/font-awesome\.min\.css' rel='stylesheet'\/>/, '');
+
+// 4. Skin: keep the header + Theme Designer variable definitions, replace all CSS rules.
+const skinS = once('skin', '<b:skin');
+const cdataS = t.indexOf('<![CDATA[', skinS) + 9;
+const skinE = t.indexOf('</b:skin>', skinS);
+const cdataE = t.lastIndexOf(']]>', skinE);
+const skinBody = t.slice(cdataS, cdataE);
+const lastVar = Math.max(skinBody.lastIndexOf('<Variable'), skinBody.lastIndexOf('</Group>'));
+const varsEnd = skinBody.indexOf('*/', lastVar) + 2;
+if (lastVar < 0 || varsEnd < 2) throw new Error('variable definitions not found in skin');
+const kept = skinBody.slice(0, varsEnd);
+t = t.slice(0, cdataS) + kept + '\n\n' + part('chipzo.css') + '\n' + t.slice(cdataE);
+
+// 5. Old extra stylesheet right after the skin (inside the !isLayoutMode block).
+{
+  const after = t.indexOf('</b:skin>');
+  const s = t.indexOf('<style>', after);
+  const e = t.indexOf('</style>', s);
+  const block = t.slice(s, e);
+  if (!block.includes('.firstcharacter')) throw new Error('unexpected style block after skin');
+  t = t.slice(0, s) + t.slice(e + '</style>'.length);
+}
+
+// 6. Theme "Global Variables" script (only used by the removed theme JS).
+replaceBetween('global vars', '<!-- Global Variables -->', '</script>', '');
+
+// 7. Body: our header/hero before the old markup.
+insertBefore('top chrome', '<!-- Theme Options -->', part('chrome-top.xml') + '\n');
+
+// 8. Blog1 main includable -> Chipzo cards / post view (other includables stay for comments).
+{
+  const w = once('Blog1', "<b:widget id='Blog1'");
+  const s = t.indexOf("<b:includable id='main' var='this'>", w);
+  const e = t.indexOf('</b:includable>', s) + '</b:includable>'.length;
+  if (s < 0 || s > t.indexOf('</b:widget>', w)) throw new Error('Blog1 main includable not found');
+  t = t.slice(0, s) + part('blog-main.xml').trim() + t.slice(e);
+}
+
+// 9. CTA band + footer before the old footer strip (kept: menu links + template credit).
+insertBefore('bottom chrome', '<!-- Footer Wrapper -->', part('chrome-bottom.xml') + '\n');
+
+// 10. Old scripts (jQuery, sticky sidebar, obfuscated theme JS, pagination, Facebook SDK) -> Chipzo JS.
+replaceBetween('scripts', '<!-- Main Scripts -->', '<!-- Overlay and Back To Top -->',
+  "<!-- Chipzo scripts -->\n<button aria-label='Back to top' id='cz-top' type='button'>&#8593;</button>\n" +
+  '<script>\n//<![CDATA[\n' + part('chipzo.js') + '\n//]]>\n</script>\n', { keepEnd: true });
+
+fs.writeFileSync(output, t, 'utf8');
+
+// Report
+let h = 0; for (const c of t) h = (h * 31 + c.codePointAt(0)) >>> 0;
+const count = re => (t.match(re) || []).length;
+console.log('wrote', output);
+console.log('chars', t.length, 'hash', h);
+console.log('sections', count(/<b:section /g), 'widgets', count(/<b:widget /g));
+console.log('GA loaders', count(/gtag\/js\?id=G-NVD5ZQE6D9/g), '| obfuscated JS left', t.includes('_0xfc16'), '| jQuery left', t.includes('jquery.min.js'));
