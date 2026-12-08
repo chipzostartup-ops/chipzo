@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T11:29:49+00:00",
+  "updated_at": "2026-12-08T19:36:15+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2244,11 +2244,11 @@
       "platform": "blog",
       "file": "content/out/sdc-constraints-basics/blog.html",
       "scheduled_at": "2026-12-09T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T19:36:15+00:00"
     },
     {
       "id": "sdc-constraints-basics:instagram_carousel",
@@ -2257,11 +2257,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/sdc-constraints-basics/instagram_carousel.txt",
       "scheduled_at": "2026-12-09T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T19:36:15+00:00"
     },
     {
       "id": "sdc-constraints-basics:linkedin",
@@ -2270,11 +2270,11 @@
       "platform": "linkedin",
       "file": "content/out/sdc-constraints-basics/linkedin.txt",
       "scheduled_at": "2026-12-09T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T19:36:15+00:00"
     },
     {
       "id": "sdc-constraints-basics:telegram",
@@ -2283,11 +2283,11 @@
       "platform": "telegram",
       "file": "content/out/sdc-constraints-basics/telegram.md",
       "scheduled_at": "2026-12-09T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T19:36:15+00:00"
     },
     {
       "id": "sdc-constraints-basics:threads",
@@ -2296,11 +2296,11 @@
       "platform": "threads",
       "file": "content/out/sdc-constraints-basics/threads.txt",
       "scheduled_at": "2026-12-09T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T19:36:15+00:00"
     },
     {
       "id": "constrained-random-verification:blog",
