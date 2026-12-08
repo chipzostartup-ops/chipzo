@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T19:59:06+00:00",
+  "updated_at": "2026-12-08T03:35:13+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -1926,19 +1926,6 @@
       "sent_at": "2026-12-07T03:36:28+00:00"
     },
     {
-      "id": "digest:2026-12-07",
-      "slug": "_digest",
-      "title": "Weekly digest - 22 article(s)",
-      "platform": "email",
-      "file": "content/out/_digest/2026-12-07.md",
-      "scheduled_at": "2026-12-07T10:00:00+05:30",
-      "status": "pending",
-      "manual": false,
-      "attempts": 0,
-      "last_error": "",
-      "sent_at": ""
-    },
-    {
       "id": "blocking-vs-nonblocking:facebook",
       "slug": "blocking-vs-nonblocking",
       "title": "Blocking vs Non-Blocking in Verilog - The Race You Create Yourself",
@@ -2101,11 +2088,11 @@
       "platform": "blog",
       "file": "content/out/antenna-effect/blog.html",
       "scheduled_at": "2026-12-08T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T03:35:13+00:00"
     },
     {
       "id": "antenna-effect:instagram_carousel",
@@ -2114,11 +2101,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/antenna-effect/instagram_carousel.txt",
       "scheduled_at": "2026-12-08T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T03:35:13+00:00"
     },
     {
       "id": "antenna-effect:linkedin",
@@ -2127,11 +2114,11 @@
       "platform": "linkedin",
       "file": "content/out/antenna-effect/linkedin.txt",
       "scheduled_at": "2026-12-08T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T03:35:13+00:00"
     },
     {
       "id": "antenna-effect:telegram",
@@ -2140,11 +2127,11 @@
       "platform": "telegram",
       "file": "content/out/antenna-effect/telegram.md",
       "scheduled_at": "2026-12-08T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T03:35:13+00:00"
     },
     {
       "id": "antenna-effect:threads",
@@ -2153,11 +2140,11 @@
       "platform": "threads",
       "file": "content/out/antenna-effect/threads.txt",
       "scheduled_at": "2026-12-08T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T03:35:13+00:00"
     },
     {
       "id": "sva-basics:facebook",
