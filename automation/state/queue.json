@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T03:35:13+00:00",
+  "updated_at": "2026-12-08T11:29:49+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2166,11 +2166,11 @@
       "platform": "blog",
       "file": "content/out/drc-lvs-erc/blog.html",
       "scheduled_at": "2026-12-08T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T11:29:49+00:00"
     },
     {
       "id": "drc-lvs-erc:instagram_carousel",
@@ -2179,11 +2179,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/drc-lvs-erc/instagram_carousel.txt",
       "scheduled_at": "2026-12-08T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T11:29:49+00:00"
     },
     {
       "id": "drc-lvs-erc:linkedin",
@@ -2192,11 +2192,11 @@
       "platform": "linkedin",
       "file": "content/out/drc-lvs-erc/linkedin.txt",
       "scheduled_at": "2026-12-08T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T11:29:49+00:00"
     },
     {
       "id": "drc-lvs-erc:telegram",
@@ -2205,11 +2205,11 @@
       "platform": "telegram",
       "file": "content/out/drc-lvs-erc/telegram.md",
       "scheduled_at": "2026-12-08T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T11:29:49+00:00"
     },
     {
       "id": "drc-lvs-erc:threads",
@@ -2218,11 +2218,11 @@
       "platform": "threads",
       "file": "content/out/drc-lvs-erc/threads.txt",
       "scheduled_at": "2026-12-08T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-08T11:29:49+00:00"
     },
     {
       "id": "sva-basics:whatsapp",
