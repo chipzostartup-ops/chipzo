@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T03:55:58+00:00",
+  "updated_at": "2026-12-09T12:06:48+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2387,11 +2387,11 @@
       "platform": "blog",
       "file": "content/out/uvm-sequence-vs-item/blog.html",
       "scheduled_at": "2026-12-09T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T12:06:48+00:00"
     },
     {
       "id": "uvm-sequence-vs-item:instagram_carousel",
@@ -2400,11 +2400,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/uvm-sequence-vs-item/instagram_carousel.txt",
       "scheduled_at": "2026-12-09T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T12:06:48+00:00"
     },
     {
       "id": "uvm-sequence-vs-item:linkedin",
@@ -2413,11 +2413,11 @@
       "platform": "linkedin",
       "file": "content/out/uvm-sequence-vs-item/linkedin.txt",
       "scheduled_at": "2026-12-09T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T12:06:48+00:00"
     },
     {
       "id": "uvm-sequence-vs-item:telegram",
@@ -2426,11 +2426,11 @@
       "platform": "telegram",
       "file": "content/out/uvm-sequence-vs-item/telegram.md",
       "scheduled_at": "2026-12-09T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T12:06:48+00:00"
     },
     {
       "id": "uvm-sequence-vs-item:threads",
@@ -2439,11 +2439,11 @@
       "platform": "threads",
       "file": "content/out/uvm-sequence-vs-item/threads.txt",
       "scheduled_at": "2026-12-09T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T12:06:48+00:00"
     },
     {
       "id": "dft-scan-atpg:whatsapp",
