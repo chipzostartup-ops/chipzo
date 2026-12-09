@@ -33,9 +33,7 @@
                       <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BlogPosting&quot;,&quot;mainEntityOfPage&quot;:&quot;<data:post.url.canonical.jsonEscaped/>&quot;,&quot;headline&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;datePublished&quot;:&quot;<data:post.date.iso8601.jsonEscaped/>&quot;<b:if cond='data:post.featuredImage'>,&quot;image&quot;:&quot;<data:post.featuredImage.jsonEscaped/>&quot;</b:if>,&quot;author&quot;:{&quot;@type&quot;:&quot;Person&quot;,&quot;name&quot;:&quot;<data:post.author.name.jsonEscaped/>&quot;},&quot;publisher&quot;:{&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;Chipzo&quot;}}</script>
                       <script type='application/ld+json'>{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;BreadcrumbList&quot;,&quot;itemListElement&quot;:[{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:1,&quot;name&quot;:&quot;Home&quot;,&quot;item&quot;:&quot;<data:blog.homepageUrl.jsonEscaped/>&quot;},<b:if cond='data:post.labels'><b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'>{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:2,&quot;name&quot;:&quot;<data:label.name.jsonEscaped/>&quot;,&quot;item&quot;:&quot;<data:label.url.jsonEscaped/>&quot;},{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:3,</b:if></b:loop><b:else/>{&quot;@type&quot;:&quot;ListItem&quot;,&quot;position&quot;:2,</b:if>&quot;name&quot;:&quot;<data:post.title.jsonEscaped/>&quot;,&quot;item&quot;:&quot;<data:post.url.canonical.jsonEscaped/>&quot;}]}</script>
                     </b:if>
-                    <div class='blog-post-comments cz-comments'>
-                      <b:include data='post' name='commentPicker'/>
-                    </div>
+                    <b:comment>Comments are off: the comment form pulls in reCAPTCHA (about 1 s of CPU on mobile). Restore by re-adding a div.cz-comments that includes commentPicker.</b:comment>
                   </article>
                 </b:loop>
               <b:else/>

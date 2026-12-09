@@ -45,7 +45,9 @@ t = t.replace("<meta content='width=device-width, initial-scale=1, minimum-scale
 // 3. Fonts: drop Space Grotesk / Open Sans / Font Awesome, load Fira Sans.
 replaceBetween('fonts', "<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk", "/>",
   "<link href='https://fonts.googleapis.com' rel='preconnect'/>\n<link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>\n" +
-  "<link href='https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>");
+  // Non-blocking: media=print until loaded (display=swap keeps text visible); noscript fallback.
+  "<link href='https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&amp;display=swap' media='print' onload=\"this.media='all'\" rel='stylesheet'/>\n" +
+  "<noscript><link href='https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/></noscript>");
 const openSans = /\s*<!-- Google Fonts -->\s*<link href='\/\/fonts\.googleapis\.com\/css\?family=Open\+Sans[^>]*\/>/;
 if (!openSans.test(t)) throw new Error('Open Sans link not found');
 t = t.replace(openSans, '');
