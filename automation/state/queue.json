@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T19:36:15+00:00",
+  "updated_at": "2026-12-09T03:55:58+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2309,11 +2309,11 @@
       "platform": "blog",
       "file": "content/out/constrained-random-verification/blog.html",
       "scheduled_at": "2026-12-09T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T03:55:58+00:00"
     },
     {
       "id": "constrained-random-verification:instagram_carousel",
@@ -2322,11 +2322,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/constrained-random-verification/instagram_carousel.txt",
       "scheduled_at": "2026-12-09T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T03:55:58+00:00"
     },
     {
       "id": "constrained-random-verification:linkedin",
@@ -2335,11 +2335,11 @@
       "platform": "linkedin",
       "file": "content/out/constrained-random-verification/linkedin.txt",
       "scheduled_at": "2026-12-09T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T03:55:58+00:00"
     },
     {
       "id": "constrained-random-verification:telegram",
@@ -2348,11 +2348,11 @@
       "platform": "telegram",
       "file": "content/out/constrained-random-verification/telegram.md",
       "scheduled_at": "2026-12-09T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T03:55:58+00:00"
     },
     {
       "id": "constrained-random-verification:threads",
@@ -2361,11 +2361,11 @@
       "platform": "threads",
       "file": "content/out/constrained-random-verification/threads.txt",
       "scheduled_at": "2026-12-09T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-09T03:55:58+00:00"
     },
     {
       "id": "dft-scan-atpg:facebook",
