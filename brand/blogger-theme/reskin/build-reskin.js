@@ -139,6 +139,12 @@ for (const id of ['HTML1', 'HTML2', 'HTML5', 'HTML16', 'HTML17']) {
 // 13. Policy pages now live on this blog; update the old template menus too.
 t = t.replace(/https:\/\/chipzostartup\.blogspot\.com(\/p\/(?:disclaimer|terms-and-conditions)\.html)/g, 'https://chipzovlsi.blogspot.com$1');
 
+// 14. Accessibility: page language, main landmark, names for icon-only links, iframe title.
+t = t.replace(/<html b:css='false'/, "<html lang='en' b:css='false'");
+t = t.replace("<div class='row' id='content-wrapper'>", "<div class='row' id='content-wrapper' role='main'>");
+t = t.replace(/expr:title='data:link\.name' target='_blank'\/>/g, "expr:aria-label='data:link.name' expr:title='data:link.name' target='_blank'/>");
+t = t.replace(/(<iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post')/g, "$1 title='Comment form'");
+
 fs.writeFileSync(output, t, 'utf8');
 
 // Report
