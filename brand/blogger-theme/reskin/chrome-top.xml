@@ -5,11 +5,12 @@
     <a class='cz-logo' expr:href='data:blog.homepageUrl'><img alt='Chipzo - Where Silicon Careers Start' height='52' src='https://blogger.googleusercontent.com/img/a/AVvXsEiL6F_Ox0bhiDAkkBISvojwiBT_cMVhsQ2_cQz6odBOQjX4ENyDBa58H7GMhoeecY2jA7zUJiIw74-R7JFYc2quxT5pKmEAhFGVn0orn-8LZmcpA_B1tI84Q351knfEorNELBZgplADXqumzalKBxcoR4k1ybBfBznkTUXkFs0AYFyP3MBpWM7oQVLLo1g=s360' width='156'/></a>
     <nav aria-label='Main' class='cz-links' id='cz-menu'>
       <a expr:href='data:blog.homepageUrl'>Home</a>
-      <a href='/search/label/Jobs'>Latest Jobs</a>
-      <a href='/search/label/VLSI%20Jobs'>VLSI Jobs</a>
-      <a href='/search/label/Internship'>Internship</a>
-      <a href='/search/label/Walk-in'>Walk-in Drives</a>
-      <a href='/search/label/Freshers'>Freshers</a>
+      <a href='/search/label/Jobs' hidden='hidden'>Latest Jobs</a>
+      <a href='/search/label/VLSI%20Jobs' hidden='hidden'>VLSI Jobs</a>
+      <a href='/search/label/Internship' hidden='hidden'>Internship</a>
+      <a href='/search/label/Walk-in' hidden='hidden'>Walk-in Drives</a>
+      <a href='/search/label/Freshers' hidden='hidden'>Freshers</a>
+      <a href='/p/interview-bank.html'>Interview Bank</a>
       <a href='/search/label/Career'>Career Resources</a>
       <a href='/p/about-chipzo.html'>About Us</a>
     </nav>
@@ -33,13 +34,15 @@
   <div class='cz-wrap cz-hero-in'>
     <div class='cz-hero-copy'>
       <h1>Where Your Silicon Career Begins</h1>
-      <p>Discover the latest VLSI jobs, semiconductor internships, walk-in drives and career opportunities.</p>
+      <p>VLSI interview questions, clear design guides and career resources for ECE students and freshers.</p>
       <div class='cz-ctas'>
-        <a class='cz-btn cz-btn-primary' href='/search/label/Jobs'>Explore Latest Jobs</a>
-        <a class='cz-btn cz-btn-outline' href='/search/label/Internship'>Explore Internships</a>
+        <a class='cz-btn cz-btn-primary' href='/p/interview-bank.html'>Practise interview questions</a>
+        <a class='cz-btn cz-btn-outline' href='#cz-latest'>Read the latest guides</a>
+        <a class='cz-btn cz-btn-primary' href='/search/label/Jobs' hidden='hidden'>Explore Latest Jobs</a>
+        <a class='cz-btn cz-btn-outline' href='/search/label/Internship' hidden='hidden'>Explore Internships</a>
       </div>
       <form action='/search' class='cz-search' method='get' role='search'>
-        <input aria-label='Search Chipzo' name='q' placeholder='Try: physical design, STA, internship' type='search'/>
+        <input aria-label='Search Chipzo' name='q' placeholder='Try: physical design, STA, CDC' type='search'/>
         <button type='submit'>Search</button>
       </form>
     </div>
@@ -63,8 +66,8 @@
     <a href='/search/label/RTL'><svg viewBox='0 0 24 24'><path d='M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16'/></svg>RTL Design</a>
     <a href='/search/label/Physical%20Design'><svg viewBox='0 0 24 24'><path d='M3 3h18v18H3zM3 10h11V3M14 10v11M14 15h7'/></svg>Physical Design</a>
     <a href='/search/label/Verification'><svg viewBox='0 0 24 24'><path d='M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8 12l3 3 5-6'/></svg>Design Verification</a>
-    <a href='/search/label/DFT'><svg viewBox='0 0 24 24'><path d='M3 12h4l2-6 4 12 2-6h6'/></svg>DFT Jobs</a>
-    <a href='/search/label/STA'><svg viewBox='0 0 24 24'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l3 2M9 2h6'/></svg>STA Jobs</a>
+    <a href='/search/label/DFT'><svg viewBox='0 0 24 24'><path d='M3 12h4l2-6 4 12 2-6h6'/></svg>DFT</a>
+    <a href='/search/label/STA'><svg viewBox='0 0 24 24'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l3 2M9 2h6'/></svg>STA</a>
     <a href='/search/label/Internship'><svg viewBox='0 0 24 24'><path d='M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6'/></svg>Semiconductor Internships</a>
     <a href='/search/label/Walk-in'><svg viewBox='0 0 24 24'><path d='M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z'/><circle cx='12' cy='10' r='2.500'/></svg>Walk-in Drives</a>
     <a href='/search/label/Freshers'><svg viewBox='0 0 24 24'><path d='M12 22V11M12 11C12 6 8 4 4 4c0 5 3 7 8 7zM12 14c0-4 3-6 8-6 0 4-3 6-8 6z'/></svg>Freshers Jobs</a>
@@ -72,19 +75,19 @@
   </div>
 </section>
 
-<section aria-labelledby='cz-jobs-h' class='cz-wrap cz-section'>
+<section aria-labelledby='cz-jobs-h' class='cz-wrap cz-section' hidden='hidden'>
   <div class='cz-head'><h2 id='cz-jobs-h'>Latest jobs</h2><a href='/search/label/Jobs'>See all jobs</a></div>
   <div class='cz-feed' data-empty='No job openings are posted yet. New ones are announced on Telegram first.' data-feed='Jobs' data-kind='job'></div>
 </section>
 
-<section aria-labelledby='cz-int-h' class='cz-band-intern'>
+<section aria-labelledby='cz-int-h' class='cz-band-intern' hidden='hidden'>
   <div class='cz-wrap cz-section'>
     <div class='cz-head'><h2 id='cz-int-h'>Semiconductor internships</h2><a href='/search/label/Internship'>See all internships</a></div>
     <div class='cz-feed' data-empty='No internships are posted yet. New ones are announced on Telegram first.' data-feed='Internship' data-kind='intern'></div>
   </div>
 </section>
 
-<section aria-labelledby='cz-walk-h' class='cz-wrap cz-section'>
+<section aria-labelledby='cz-walk-h' class='cz-wrap cz-section' hidden='hidden'>
   <div class='cz-head'><h2 id='cz-walk-h'>Walk-in drives</h2><a href='/search/label/Walk-in'>See all walk-ins</a></div>
   <div class='cz-feed' data-empty='No walk-in drives are posted yet. New ones are announced on Telegram first.' data-feed='Walk-in' data-kind='walkin'></div>
 </section>

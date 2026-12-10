@@ -61,15 +61,25 @@
     });
   }
 
+  // show a label link only when that label has posts, so no link leads to an empty list
+  jsonp('/feeds/posts/summary?max-results=0',function(d){
+    var has={};(d.feed.category||[]).forEach(function(c){has[c.term]=true});
+    $$('.cz-nav a,.cz-ctas a,.cz-cats a,.cz-footer a').forEach(function(a){
+      var m=/\/search\/label\/([^?#]+)/.exec(a.getAttribute('href')||'');
+      if(m)a.hidden=!has[decodeURIComponent(m[1])];
+    });
+    $$('[data-needs-links]').forEach(function(box){box.hidden=!$$('a',box).some(function(a){return !a.hidden})});
+  });
+
   // home page: jobs, internships and walk-ins from their labels
   $$('.cz-feed').forEach(function(box){
     var label=box.getAttribute('data-feed'), kind=box.getAttribute('data-kind');
     jsonp('/feeds/posts/default/-/'+encodeURIComponent(label)+'?max-results=6',function(d){
       var es=d.feed.entry||[];
       if(!es.length){
-        var n=el('p','cz-note',box.getAttribute('data-empty')+' '), a=el('a','','Join the channel');
-        a.href='https://t.me/chipzostartup';a.rel='noopener';a.target='_blank';n.appendChild(a);box.appendChild(n);return;
+        return; // the section stays hidden until this label has a post
       }
+      var sec=box.closest('section');if(sec)sec.hidden=false;
       es.forEach(function(e){
         var doc=new DOMParser().parseFromString((e.content||e.summary||{$t:''}).$t,'text/html');
         var f=facts(doc), card=el('article','cz-job '+kind);

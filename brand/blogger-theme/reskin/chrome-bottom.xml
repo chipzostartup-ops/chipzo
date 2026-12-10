@@ -17,13 +17,13 @@
       <a href='/search/label/Career'>Career resources</a>
       <a href='/p/interview-bank.html'>Interview Bank</a>
     </nav>
-    <nav aria-label='Job categories' class='cz-footer-col'>
+    <nav aria-label='Job categories' class='cz-footer-col' data-needs-links='true' hidden='hidden'>
       <h2>Job categories</h2>
-      <a href='/search/label/VLSI%20Jobs'>VLSI jobs</a>
-      <a href='/search/label/Internship'>Internships</a>
-      <a href='/search/label/Walk-in'>Walk-in drives</a>
-      <a href='/search/label/Freshers'>Freshers jobs</a>
-      <a href='/search/label/Experienced'>Experienced jobs</a>
+      <a href='/search/label/VLSI%20Jobs' hidden='hidden'>VLSI jobs</a>
+      <a href='/search/label/Internship' hidden='hidden'>Internships</a>
+      <a href='/search/label/Walk-in' hidden='hidden'>Walk-in drives</a>
+      <a href='/search/label/Freshers' hidden='hidden'>Freshers jobs</a>
+      <a href='/search/label/Experienced' hidden='hidden'>Experienced jobs</a>
     </nav>
     <nav aria-label='Contact and policies' class='cz-footer-col'>
       <h2>Contact</h2>

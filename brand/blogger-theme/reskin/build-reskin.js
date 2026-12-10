@@ -114,7 +114,7 @@ insertBefore('top chrome', '<!-- Theme Options -->', part('chrome-top.xml') + '\
 {
   const marker = "<b:include data='blog' name='all-head-content'/>";
   const i = once('head', marker) + marker.length;
-  t = t.slice(0, i) + "\n    <b:if cond='data:view.isHomepage and !data:view.description'><meta content='CHIPZO: VLSI jobs, semiconductor internships, walk-in drives and career resources for ECE students and engineers.' name='description'/></b:if>" + t.slice(i);
+  t = t.slice(0, i) + "\n    <b:if cond='data:view.isHomepage and !data:view.description'><meta content='Chipzo: VLSI interview questions, design guides and career resources for ECE students and freshers.' name='description'/></b:if>" + t.slice(i);
 }
 
 // 9. CTA band + footer before the old footer strip (kept: menu links + template credit).
@@ -146,6 +146,18 @@ t = t.replace(/<html b:css='false'/, "<html lang='en' b:css='false'");
 t = t.replace("<div class='row' id='content-wrapper'>", "<div class='row' id='content-wrapper' role='main'>");
 t = t.replace(/expr:title='data:link\.name' target='_blank'\/>/g, "expr:aria-label='data:link.name' expr:title='data:link.name' target='_blank'/>");
 t = t.replace(/(<iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post')/g, "$1 title='Comment form'");
+
+// 15. Homepage title, and link preview tags (Blogger already writes og:url, og:title, og:description).
+{
+  const img = 'https://cdn.jsdelivr.net/gh/chipzostartup-ops/chipzo@main/brand/share-image.png';
+  const title = '<title><data:view.title.escaped/></title>';
+  if (!t.includes(title)) throw new Error('title tag not found');
+  t = t.replace(title, "<b:if cond='data:view.isHomepage'><title>Chipzo – VLSI Interview Prep &amp; Career Guides for Freshers</title><b:else/>" + title + '</b:if>' +
+    "<meta content='Chipzo' property='og:site_name'/>" +
+    "<b:if cond='data:view.isPost'><meta content='article' property='og:type'/><b:else/><meta content='website' property='og:type'/></b:if>" +
+    "<meta content='summary_large_image' name='twitter:card'/>" +
+    "<b:if cond='!data:view.featuredImage'><meta content='" + img + "' property='og:image'/><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/><meta content='" + img + "' name='twitter:image'/></b:if>");
+}
 
 fs.writeFileSync(output, t, 'utf8');
 
