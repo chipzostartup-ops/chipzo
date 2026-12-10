@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:13:17+00:00",
+  "updated_at": "2026-12-10T12:07:07+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2608,11 +2608,11 @@
       "platform": "blog",
       "file": "content/out/physical-design-flow/blog.html",
       "scheduled_at": "2026-12-10T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-10T12:07:07+00:00"
     },
     {
       "id": "physical-design-flow:instagram_carousel",
@@ -2621,11 +2621,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/physical-design-flow/instagram_carousel.txt",
       "scheduled_at": "2026-12-10T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-10T12:07:07+00:00"
     },
     {
       "id": "physical-design-flow:linkedin",
@@ -2634,11 +2634,11 @@
       "platform": "linkedin",
       "file": "content/out/physical-design-flow/linkedin.txt",
       "scheduled_at": "2026-12-10T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-10T12:07:07+00:00"
     },
     {
       "id": "physical-design-flow:telegram",
@@ -2647,11 +2647,11 @@
       "platform": "telegram",
       "file": "content/out/physical-design-flow/telegram.md",
       "scheduled_at": "2026-12-10T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-10T12:07:07+00:00"
     },
     {
       "id": "physical-design-flow:threads",
@@ -2660,11 +2660,11 @@
       "platform": "threads",
       "file": "content/out/physical-design-flow/threads.txt",
       "scheduled_at": "2026-12-10T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-10T12:07:07+00:00"
     },
     {
       "id": "dynamic-vs-leakage-power:whatsapp",
