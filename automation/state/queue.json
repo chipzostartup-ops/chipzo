@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T20:00:10+00:00",
+  "updated_at": "2026-12-11T04:07:34+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2777,11 +2777,11 @@
       "platform": "blog",
       "file": "content/out/stuck-at-vs-transition-faults/blog.html",
       "scheduled_at": "2026-12-11T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T04:07:34+00:00"
     },
     {
       "id": "stuck-at-vs-transition-faults:instagram_carousel",
@@ -2790,11 +2790,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/stuck-at-vs-transition-faults/instagram_carousel.txt",
       "scheduled_at": "2026-12-11T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T04:07:34+00:00"
     },
     {
       "id": "stuck-at-vs-transition-faults:linkedin",
@@ -2803,11 +2803,11 @@
       "platform": "linkedin",
       "file": "content/out/stuck-at-vs-transition-faults/linkedin.txt",
       "scheduled_at": "2026-12-11T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T04:07:34+00:00"
     },
     {
       "id": "stuck-at-vs-transition-faults:telegram",
@@ -2816,11 +2816,11 @@
       "platform": "telegram",
       "file": "content/out/stuck-at-vs-transition-faults/telegram.md",
       "scheduled_at": "2026-12-11T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T04:07:34+00:00"
     },
     {
       "id": "stuck-at-vs-transition-faults:threads",
@@ -2829,11 +2829,11 @@
       "platform": "threads",
       "file": "content/out/stuck-at-vs-transition-faults/threads.txt",
       "scheduled_at": "2026-12-11T08:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T04:07:34+00:00"
     },
     {
       "id": "sta-wns-tns:facebook",
