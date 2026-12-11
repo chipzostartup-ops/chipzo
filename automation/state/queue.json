@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T04:07:34+00:00",
+  "updated_at": "2026-12-11T11:58:00+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2855,11 +2855,11 @@
       "platform": "blog",
       "file": "content/out/vlsi-interview-30-day-plan/blog.html",
       "scheduled_at": "2026-12-11T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T11:58:00+00:00"
     },
     {
       "id": "vlsi-interview-30-day-plan:instagram_carousel",
@@ -2868,11 +2868,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/vlsi-interview-30-day-plan/instagram_carousel.txt",
       "scheduled_at": "2026-12-11T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T11:58:00+00:00"
     },
     {
       "id": "vlsi-interview-30-day-plan:linkedin",
@@ -2881,11 +2881,11 @@
       "platform": "linkedin",
       "file": "content/out/vlsi-interview-30-day-plan/linkedin.txt",
       "scheduled_at": "2026-12-11T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T11:58:00+00:00"
     },
     {
       "id": "vlsi-interview-30-day-plan:telegram",
@@ -2894,11 +2894,11 @@
       "platform": "telegram",
       "file": "content/out/vlsi-interview-30-day-plan/telegram.md",
       "scheduled_at": "2026-12-11T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T11:58:00+00:00"
     },
     {
       "id": "vlsi-interview-30-day-plan:threads",
@@ -2907,11 +2907,11 @@
       "platform": "threads",
       "file": "content/out/vlsi-interview-30-day-plan/threads.txt",
       "scheduled_at": "2026-12-11T16:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T11:58:00+00:00"
     },
     {
       "id": "sta-wns-tns:whatsapp",
