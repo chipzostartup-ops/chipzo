@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T11:58:00+00:00",
+  "updated_at": "2026-12-11T19:57:57+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -2959,11 +2959,11 @@
       "platform": "blog",
       "file": "content/out/vlsi-resume-for-freshers/blog.html",
       "scheduled_at": "2026-12-12T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T19:57:57+00:00"
     },
     {
       "id": "vlsi-resume-for-freshers:instagram_carousel",
@@ -2972,11 +2972,11 @@
       "platform": "instagram_carousel",
       "file": "content/out/vlsi-resume-for-freshers/instagram_carousel.txt",
       "scheduled_at": "2026-12-12T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T19:57:57+00:00"
     },
     {
       "id": "vlsi-resume-for-freshers:linkedin",
@@ -2985,11 +2985,11 @@
       "platform": "linkedin",
       "file": "content/out/vlsi-resume-for-freshers/linkedin.txt",
       "scheduled_at": "2026-12-12T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T19:57:57+00:00"
     },
     {
       "id": "vlsi-resume-for-freshers:telegram",
@@ -2998,11 +2998,11 @@
       "platform": "telegram",
       "file": "content/out/vlsi-resume-for-freshers/telegram.md",
       "scheduled_at": "2026-12-12T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T19:57:57+00:00"
     },
     {
       "id": "vlsi-resume-for-freshers:threads",
@@ -3011,11 +3011,11 @@
       "platform": "threads",
       "file": "content/out/vlsi-resume-for-freshers/threads.txt",
       "scheduled_at": "2026-12-12T00:00:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-11T19:57:57+00:00"
     },
     {
       "id": "clock-tree-synthesis:facebook",
