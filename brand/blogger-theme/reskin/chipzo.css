@@ -279,3 +279,5 @@ body:not(.item) #cz-ad-article,body:not(.item) #cz-ad-after{display:none}
 :is(.cz-article,.cz-cover) [stroke="#e8f1ee" i]{stroke:#FFFFFF}
 :is(.cz-article,.cz-cover) [fill="#9db3ad" i]{fill:#A9C3E3}
 :is(.cz-article,.cz-cover) [stroke="#9db3ad" i]{stroke:#A9C3E3}
+/* the footer credit links must differ from the text by more than colour */
+.copyright-area a{text-decoration:underline!important}

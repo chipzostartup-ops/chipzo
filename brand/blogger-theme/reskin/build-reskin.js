@@ -159,6 +159,10 @@ t = t.replace(/(<iframe allowtransparency='allowtransparency' class='blogger-ifr
     "<b:if cond='!data:view.featuredImage'><meta content='" + img + "' property='og:image'/><meta content='1200' property='og:image:width'/><meta content='630' property='og:image:height'/><meta content='" + img + "' name='twitter:image'/></b:if>");
 }
 
+// 16. Accessibility: the old post widgets' image links need a name.
+t = t.replace(/<a class='post-image-link' expr:href='data:post\.url'>/g,
+  "<a class='post-image-link' expr:aria-label='data:post.title' expr:href='data:post.url'>");
+
 fs.writeFileSync(output, t, 'utf8');
 
 // Report
