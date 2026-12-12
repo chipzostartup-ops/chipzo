@@ -281,3 +281,6 @@ body:not(.item) #cz-ad-article,body:not(.item) #cz-ad-after{display:none}
 :is(.cz-article,.cz-cover) [stroke="#9db3ad" i]{stroke:#A9C3E3}
 /* the footer credit links must differ from the text by more than colour */
 .copyright-area a{text-decoration:underline!important}
+/* homepage announcement banner */
+.cz-collab{margin-top:28px}
+.cz-collab img{display:block;width:100%;height:auto;border-radius:14px}
