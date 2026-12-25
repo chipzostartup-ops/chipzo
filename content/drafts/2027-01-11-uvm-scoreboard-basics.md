@@ -1,0 +1,32 @@
+---
+title: UVM Scoreboard - Deciding Whether the Design Is Actually Right
+slug: uvm-scoreboard-basics
+keyword: uvm scoreboard
+hook: Stimulus finds nothing unless something is checking the answers.
+cta: Save this for your next interview.
+tags: uvm, verification, testbench, interview
+date: 2027-01-11
+---
+
+## Key takeaways
+
+- Monitors send observed transactions through analysis ports
+- The scoreboard predicts expected results with a reference model
+- It compares expected and actual, then reports mismatches
+- It must also check that nothing is left over at the end
+
+## Structure
+
+The input monitor feeds the predictor. The output monitor feeds the comparator. `uvm_tlm_analysis_fifo` is a convenient buffer between monitors and the scoreboard.
+
+## In-order and out-of-order
+
+If the design returns results in order, a queue is enough. If responses can be reordered, store expected items in an associative array keyed by an ID.
+
+## The silent pass trap
+
+A scoreboard that never receives anything reports zero errors. In `check_phase`, fail the test if the expected queue is not empty, or if no comparisons were made.
+
+## Interview answer
+
+"I predict from the input monitor, compare with the output monitor, match by order or ID, and check for leftovers and zero comparisons."

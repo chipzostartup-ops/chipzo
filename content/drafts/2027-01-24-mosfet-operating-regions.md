@@ -1,0 +1,34 @@
+---
+title: MOSFET Operating Regions - Cut-Off, Linear and Saturation
+slug: mosfet-operating-regions
+keyword: mosfet operating regions
+hook: Every digital gate is a transistor moving between these three regions.
+cta: Save this for your next interview.
+tags: cmos, vlsi-basics, interview
+date: 2027-01-24
+---
+
+## Key takeaways
+
+- Cut-off: gate voltage is below threshold and the device is off
+- Linear: the channel behaves like a resistor
+- Saturation: the channel pinches off and current depends weakly on drain voltage
+- Conditions below are for an NMOS with the simple long channel model
+
+## Conditions
+
+- Cut-off: Vgs < Vth
+- Linear: Vgs >= Vth and Vds < Vgs - Vth
+- Saturation: Vgs >= Vth and Vds >= Vgs - Vth
+
+## In real short channel devices
+
+Current in saturation still rises with Vds because of channel length modulation, velocity saturation makes current grow less than the square law, and a small leakage current flows even in cut-off.
+
+## In an inverter
+
+When the input switches, each transistor passes through these regions, and for a short time both conduct. That creates short circuit power.
+
+## Interview answer
+
+"I compare Vgs with Vth to see if the device is on, then Vds with Vgs minus Vth to separate linear from saturation."

@@ -1,0 +1,35 @@
+---
+title: Latch-Up in CMOS - The Hidden Path That Can Destroy a Chip
+slug: cmos-latch-up
+keyword: latch up in cmos
+hook: CMOS structures contain a parasitic device nobody designed on purpose.
+cta: Save this for your next interview.
+tags: cmos, vlsi-basics, interview
+date: 2027-01-18
+---
+
+## Key takeaways
+
+- Latch-up is a low resistance path between VDD and ground
+- It comes from parasitic PNP and NPN transistors that feed each other
+- Once triggered it can persist until power is removed
+- Layout rules and process choices prevent it
+
+## How it happens
+
+The wells and substrate form two bipolar transistors connected as a thyristor. A current injection, voltage overshoot on an input or a radiation strike can turn one on. It turns on the other, and the loop sustains itself.
+
+## Prevention
+
+- Well and substrate taps placed close together, using tap cells
+- Guard rings around sensitive or high current devices
+- Low resistance epitaxial substrates or SOI technology
+- ESD and input protection structures
+
+## Why physical designers care
+
+Tap cells are inserted at a regular maximum spacing early in the flow, and DRC checks that rule.
+
+## Interview answer
+
+"Latch-up is the parasitic thyristor turning on and shorting the rails. We prevent it by lowering well and substrate resistance with taps and by using guard rings."

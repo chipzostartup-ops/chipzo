@@ -1,0 +1,35 @@
+---
+title: Crosstalk - How a Neighbouring Wire Changes Your Timing
+slug: crosstalk-signal-integrity
+keyword: crosstalk in vlsi
+hook: Two wires that are never connected can still disturb each other.
+cta: Save this for your next interview.
+tags: physical-design, sta, pnr, interview
+date: 2027-01-03
+---
+
+## Key takeaways
+
+- Crosstalk comes from coupling capacitance between nearby wires
+- The switching wire is the aggressor, the affected wire is the victim
+- It can cause extra delay or a noise glitch
+- Spacing, shielding and driver sizing reduce it
+
+## Delay effect
+
+If the aggressor switches opposite to the victim at the same time, the victim sees more effective capacitance and slows down. That hurts setup. If both switch in the same direction, the victim speeds up, which can hurt hold.
+
+## Noise effect
+
+If the victim is quiet, a fast aggressor can create a glitch on it. On a clock or asynchronous reset, a large enough glitch can change state.
+
+## Fixes
+
+- Increase spacing between the wires
+- Add shield wires tied to power or ground, especially around clocks
+- Upsize the victim driver or add a buffer
+- Reduce long parallel routing by changing layers
+
+## Interview answer
+
+"Crosstalk is coupling between an aggressor and a victim. It changes delay when both switch and causes glitches when the victim is quiet. I fix it with spacing, shielding, buffering and layer changes."
