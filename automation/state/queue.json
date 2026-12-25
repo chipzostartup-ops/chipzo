@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T19:46:37+00:00",
+  "updated_at": "2026-12-25T23:09:33+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -3668,6 +3668,19 @@
       "sent_at": ""
     },
     {
+      "id": "digest:2026-12-28",
+      "slug": "_digest",
+      "title": "Weekly digest - 2 article(s)",
+      "platform": "email",
+      "file": "content/out/_digest/2026-12-28.md",
+      "scheduled_at": "2026-12-28T10:00:00+05:30",
+      "status": "pending",
+      "manual": false,
+      "attempts": 0,
+      "last_error": "",
+      "sent_at": ""
+    },
+    {
       "id": "time-borrowing-latches:linkedin",
       "slug": "time-borrowing-latches",
       "title": "Time Borrowing - How Latches Let a Slow Stage Use the Next Stage's Time",
@@ -4617,6 +4630,19 @@
       "sent_at": ""
     },
     {
+      "id": "digest:2027-01-04",
+      "slug": "_digest",
+      "title": "Weekly digest - 7 article(s)",
+      "platform": "email",
+      "file": "content/out/_digest/2027-01-04.md",
+      "scheduled_at": "2027-01-04T10:00:00+05:30",
+      "status": "pending",
+      "manual": false,
+      "attempts": 0,
+      "last_error": "",
+      "sent_at": ""
+    },
+    {
       "id": "what-logic-synthesis-does:linkedin",
       "slug": "what-logic-synthesis-does",
       "title": "What Logic Synthesis Actually Does - RTL to Gates in Three Steps",
@@ -5360,7 +5386,7 @@
     {
       "id": "digest:2027-01-11",
       "slug": "_digest",
-      "title": "Weekly digest - 6 article(s)",
+      "title": "Weekly digest - 7 article(s)",
       "platform": "email",
       "file": "content/out/_digest/2027-01-11.md",
       "scheduled_at": "2027-01-11T10:00:00+05:30",
@@ -6872,19 +6898,6 @@
       "platform": "instagram_carousel",
       "file": "content/out/vlsi-vs-embedded-systems/instagram_carousel.txt",
       "scheduled_at": "2027-01-25T20:00:00+05:30",
-      "status": "skipped",
-      "manual": false,
-      "attempts": 0,
-      "last_error": "blogger only",
-      "sent_at": ""
-    },
-    {
-      "id": "digest:2027-02-01",
-      "slug": "_digest",
-      "title": "Weekly digest - 7 article(s)",
-      "platform": "email",
-      "file": "content/out/_digest/2027-02-01.md",
-      "scheduled_at": "2027-02-01T10:00:00+05:30",
       "status": "skipped",
       "manual": false,
       "attempts": 0,
