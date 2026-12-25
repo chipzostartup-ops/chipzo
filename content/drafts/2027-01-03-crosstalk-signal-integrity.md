@@ -30,6 +30,12 @@ If the victim is quiet, a fast aggressor can create a glitch on it. On a clock o
 - Upsize the victim driver or add a buffer
 - Reduce long parallel routing by changing layers
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+Timing passes without coupling analysis and fails once it is enabled. A fresher finds the failing net running beside a fast clock for a long distance. Extra spacing or a shield is a reasonable fix to try.
+
 ## Interview answer
 
 "Crosstalk is coupling between an aggressor and a victim. It changes delay when both switch and causes glitches when the victim is quiet. I fix it with spacing, shielding, buffering and layer changes."

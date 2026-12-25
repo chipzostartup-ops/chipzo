@@ -33,6 +33,12 @@ The master and slave modules each take one port of this type.
 
 A protocol rule, such as data staying stable while `valid` is high and `ready` is low, can be written once inside the interface and checked wherever it is used.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A protocol gains a new signal late in a project. One team edits many port lists and misses a connection. A team using an interface adds the signal in one place and updates the modports.
+
 ## Interview answer
 
 "An interface bundles signals and protocol behaviour. Modports set direction from each side, and clocking blocks avoid testbench races."

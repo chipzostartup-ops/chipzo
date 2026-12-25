@@ -27,6 +27,12 @@ The RTL is changed, the netlist is patched with minimum edits, and equivalence c
 
 Unused gates are scattered through the layout. After base layers are made, only metal layers are changed to wire them in, which saves cost and time.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+Close to tapeout a fresher fixes a setup path by upsizing a cell and checks only that corner. The wider check shows a new hold problem elsewhere. Every ECO needs a full recheck.
+
 ## Interview answer
 
 "An ECO is a targeted late change. I keep it minimal, then rerun LEC, STA and physical checks."

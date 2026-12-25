@@ -29,6 +29,12 @@ Current in saturation still rises with Vds because of channel length modulation,
 
 When the input switches, each transistor passes through these regions, and for a short time both conduct. That creates short circuit power.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+In an interview a fresher is given Vgs of 1.0 V, Vth of 0.4 V and Vds of 0.3 V. Vgs minus Vth is 0.6 V and Vds is smaller, so the device is in the linear region.
+
 ## Interview answer
 
 "I compare Vgs with Vth to see if the device is on, then Vds with Vgs minus Vth to separate linear from saturation."

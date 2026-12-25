@@ -31,6 +31,12 @@ A block diagram, clear verification plan, one bug you found and how you found it
 
 Start with the FIFO or UART. Add assertions and coverage before adding features.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+Two freshers both list a FIFO project. One can only say that it works. The other explains the full flag, the test that broke it and the fix. The second answer is the stronger one.
+
 ## Interview answer
 
 "Describe the problem, your design choice, how you verified it, and a bug you fixed. Numbers from your own runs make it credible."

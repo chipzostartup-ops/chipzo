@@ -30,6 +30,12 @@ The tool matches key points, mainly registers and ports, in the reference and re
 
 Check unmatched points first, because mapping problems cause most false failures. Then study the counterexample pattern for the real mismatches.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+LEC fails on hundreds of points after test insertion. Instead of reading each one, a fresher checks the setup and finds scan enable was not held inactive. After constraining it, the false failures disappear.
+
 ## Interview answer
 
 "LEC formally proves that the netlist implements the same function as the RTL. It complements STA, which checks timing but not function."

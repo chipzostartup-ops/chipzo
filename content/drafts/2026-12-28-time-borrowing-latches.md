@@ -27,6 +27,12 @@ The maximum borrow is roughly the transparent window minus the latch setup time.
 
 Latch timing is harder to analyse and to test. Unintended latches from incomplete RTL are a common bug. Latches appear on purpose in high performance datapaths and inside clock gating cells.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+In a latch based pipeline, stage one needs a little more than its window and borrows from stage two. A fresher checks only stage one and calls it fine. Stage two is now the failing path.
+
 ## Interview answer
 
 "Time borrowing lets data arrive while the latch is transparent. The borrowed time comes out of the next stage, so the pipeline as a whole must still meet timing."

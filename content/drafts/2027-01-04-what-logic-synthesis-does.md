@@ -29,6 +29,12 @@ Without a clock definition the tool has no timing goal and will favour area. Ove
 
 Look at the log for inferred latches and removed registers, review the timing and area reports, and run equivalence checking between RTL and netlist.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher runs synthesis without a clock constraint and is pleased with the small area. After adding the real clock, the tool picks larger cells and the area grows. The first result was never meeting any target.
+
 ## Interview answer
 
 "Synthesis takes RTL, libraries and SDC, then translates, optimises and maps to gates. I check warnings, timing, area and equivalence."

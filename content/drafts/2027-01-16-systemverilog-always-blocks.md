@@ -27,6 +27,12 @@ It infers the sensitivity list, including signals read inside called functions. 
 
 Use non-blocking assignments `<=` in `always_ff` and blocking assignments `=` in `always_comb`. Do not mix both for one signal.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher writes a sensitivity list by hand and forgets one signal. Simulation and hardware disagree. Switching to always_comb removes the list and the mistake with it.
+
 ## Interview answer
 
 "These keywords declare design intent, so lint and synthesis can flag latches or wrong sensitivity. always_comb also evaluates at time zero, unlike always @(*)."

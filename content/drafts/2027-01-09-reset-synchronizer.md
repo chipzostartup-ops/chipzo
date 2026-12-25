@@ -36,6 +36,12 @@ When `arst_n` falls, both flops clear immediately. When it rises, a 1 shifts thr
 
 Using one synchronized reset across unrelated clocks, or using the raw reset on some flops and the synchronized one on others.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A design has two clocks and one synchronized reset shared by both. A fresher is asked why the second domain behaves randomly after reset. Its release is not synchronous to that clock, so it needs its own synchronizer.
+
 ## Interview answer
 
 "I assert asynchronously so reset works without a clock, and deassert synchronously so recovery and removal are met. I use one synchronizer per clock domain."

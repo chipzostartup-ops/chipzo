@@ -30,6 +30,12 @@ Add placement blockages or partial blockages, apply cell padding to pin-dense ce
 
 Look at overflow per layer and direction. A small spot may be routable with detours. A large connected red region usually is not.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher sees heavy congestion between two macros and keeps rerunning the router. The channel is simply too narrow. Changing the floorplan solves what routing effort could not.
+
 ## Interview answer
 
 "I check the congestion map after placement, find the cause, and fix it with floorplan changes, blockages, padding or RTL restructuring."

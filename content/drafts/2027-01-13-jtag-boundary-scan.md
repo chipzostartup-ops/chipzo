@@ -27,6 +27,12 @@ The instruction register selects what happens. Data registers include the bounda
 
 Programming FPGAs and flash, on-chip debug and access to internal test logic.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A new board does not boot and the fault could be a solder joint. Using boundary scan, an engineer drives a pin on one chip and reads it on the next, and finds the open without probing.
+
 ## Interview answer
 
 "JTAG gives serial access through a TAP controller. Boundary scan uses it to test board interconnect and it is also used for debug and programming."

@@ -25,6 +25,12 @@ Gray encoding reduces switching when the machine mostly moves in one order. It h
 
 Unused codes are a risk. A one-hot machine has many illegal combinations. Add a default branch that returns to a safe state, and check that the tool does not optimise it away if safety matters.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher picks one-hot for an FPGA design with 20 states and reaches timing easily. Then an illegal state appears in a test with no default branch, and the machine stays stuck.
+
 ## Interview answer
 
 "Binary for small area, one-hot for speed and simple decode, Gray for low switching in sequential flows. I also handle illegal states."

@@ -30,6 +30,12 @@ Hold is checked at the same clock edge. With clock-to-Q of 0.2 ns, logic delay o
 
 Capture clock arriving later than launch clock helps setup and hurts hold. Clock uncertainty reduces both. Clock period changes setup slack but not normal hold slack.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher sees -0.2 ns setup slack and starts editing RTL at random. A better first step is to read the report line by line and find where the arrival time grows. If one cell on a long net dominates, buffering or placement may be enough.
+
 ## Interview answer
 
 "For setup I subtract arrival from required, and for hold I subtract required from arrival. Positive means met. Frequency fixes setup but does not fix hold."

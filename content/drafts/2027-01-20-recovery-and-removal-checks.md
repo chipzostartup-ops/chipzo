@@ -29,6 +29,12 @@ Assertion forces the output to a known value regardless of the clock. Release ha
 
 Use a reset synchronizer: assert asynchronously, deassert synchronously through two flip-flops. STA can then check recovery and removal on the synchronized reset.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A board powers up correctly most of the time but now and then starts in a strange state. The fresher finds that reset is released asynchronously to the clock. A reset synchronizer is the first thing to add.
+
 ## Interview answer
 
 "Recovery and removal are the setup and hold equivalents for asynchronous controls. They protect the deassertion edge, which is why we synchronize reset release."

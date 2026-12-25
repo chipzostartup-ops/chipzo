@@ -27,6 +27,12 @@ In RTL, an `if` with an unknown condition takes the else branch. Real hardware c
 
 Run a focused set of tests: reset, boot, clock switching and low power entry and exit. Running the full regression is usually too slow.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+RTL tests pass, but the netlist simulation shows unknown values after reset. A fresher traces them to a register that was never reset and fed control logic.
+
 ## Interview answer
 
 "STA covers timing and LEC covers function, but GLS checks initialization, X behaviour and sequences that depend on both."

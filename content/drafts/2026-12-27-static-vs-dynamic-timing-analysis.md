@@ -29,6 +29,12 @@ STA can report a path that can never happen in real operation, called a false pa
 
 Simulation can catch reset sequencing and initialization problems, but it cannot prove that all paths meet timing.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher runs simulation, sees every test pass and calls the block done. STA then shows a setup violation on a path that no test ever toggled. The lesson: a passing simulation says nothing about paths it did not exercise.
+
 ## Interview answer
 
 "STA is vectorless and exhaustive over constrained paths, so it is used for timing sign-off. Dynamic simulation is vector dependent and is used to sanity check reset, initialization and asynchronous behaviour."

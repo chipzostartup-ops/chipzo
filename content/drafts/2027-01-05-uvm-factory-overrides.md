@@ -38,6 +38,12 @@ Put this in the build phase before the environment creates the driver. An instan
 
 Calling `new` directly. The factory is bypassed and the override silently does nothing. Use `factory.print()` to see what is registered and overridden.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher writes an error injecting driver and overrides the normal one, but no errors appear. The environment created the driver with new, so the factory never saw it.
+
 ## Interview answer
 
 "The factory lets a test replace a type with a subclass without touching the environment, as long as objects are built with type_id::create."

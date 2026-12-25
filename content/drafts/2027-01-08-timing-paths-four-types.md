@@ -32,6 +32,12 @@ Pure input to output paths have no register inside the block. They are constrain
 
 Leaving ports unconstrained. The report then looks clean because nothing was checked. Run `check_timing` early and fix unconstrained endpoints before you trust any slack number.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher is happy that the timing report is clean. A colleague runs check_timing and finds that several input ports have no input delay. Those paths were never checked, so the clean report meant very little.
+
 ## Interview answer
 
 "Start points are input ports and register clock pins, end points are output ports and register data pins. Combining them gives the four path types."

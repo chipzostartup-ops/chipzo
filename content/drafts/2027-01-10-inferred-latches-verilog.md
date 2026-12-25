@@ -42,6 +42,12 @@ Every path now assigns `y`.
 
 Latches complicate timing analysis and scan testing, and they can pass glitches while transparent. If you do want one, say so with `always_latch`.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A decoder works in most tests but holds a stale value for one select code. The fresher finds a case statement without a default. One default assignment at the top removes the latch.
+
 ## Interview answer
 
 "A latch is inferred when not all paths assign the output. I give defaults, complete the case statement and use `always_comb`."

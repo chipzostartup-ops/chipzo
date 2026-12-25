@@ -31,6 +31,12 @@ Use a handshake for occasional transfers such as configuration values. For a con
 
 The source must not change the data until the acknowledge returns. Add an assertion for that, and run a CDC tool on the whole crossing.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher puts two flip-flops on each bit of an 8-bit bus. Simulation passes, but on hardware the receiver sometimes reads a wrong value. Holding the data stable and synchronizing only the request fixes the idea behind the design.
+
 ## Interview answer
 
 "For a multi-bit bus I hold the data stable and synchronize a request and acknowledge. For high throughput I use an async FIFO instead."

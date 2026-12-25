@@ -31,6 +31,12 @@ If you enjoy thinking in hardware that runs in parallel and careful verification
 
 Skills overlap in FPGA work, SoC bring-up and firmware verification, so the first choice does not lock you in.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A final year student builds a FIFO in Verilog and a sensor node on a microcontroller. They enjoy debugging waveforms more than board bring-up, so they start preparing for VLSI.
+
 ## Next step
 
 Spend two weeks on a Verilog FIFO and two weeks on a microcontroller sensor project, then compare which one you wanted to keep improving.

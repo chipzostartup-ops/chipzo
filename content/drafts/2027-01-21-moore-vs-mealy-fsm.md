@@ -29,6 +29,12 @@ Mealy is faster to respond, but the output can glitch with the input and adds a 
 
 Keep the state register in one `always_ff` block and next-state logic in an `always_comb` block with a default assignment.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher converts a Moore detector to Mealy to save one cycle. The output now changes whenever the input wiggles between clock edges. Registering the output removes that, at the cost of the saved cycle.
+
 ## Interview answer
 
 "Moore output is a function of state, Mealy of state and input. I pick Mealy for fewer states and faster response, and Moore or a registered output for clean timing."

@@ -30,6 +30,12 @@ The wells and substrate form two bipolar transistors connected as a thyristor. A
 
 Tap cells are inserted at a regular maximum spacing early in the flow, and DRC checks that rule.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher asks why the layout has small tap cells that do no logic. Removing them would save area, but DRC would fail, because they keep the wells and substrate tied and reduce latch-up risk.
+
 ## Interview answer
 
 "Latch-up is the parasitic thyristor turning on and shorting the rails. We prevent it by lowering well and substrate resistance with taps and by using guard rings."

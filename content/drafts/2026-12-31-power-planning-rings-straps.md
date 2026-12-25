@@ -27,6 +27,12 @@ Too few straps cause IR drop and slower cells. Narrow wires carrying high curren
 
 Run static IR analysis for average current and dynamic IR analysis for switching peaks. Place decoupling capacitors near areas with heavy simultaneous switching.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+The IR drop map shows a red area in the middle of the core. A fresher sees that the straps there are far apart near a busy block. Adding straps and decoupling cells is the next experiment.
+
 ## Interview answer
 
 "I size rings and straps from the current estimate, verify IR drop and electromigration, and balance that against routing resources."

@@ -27,6 +27,12 @@ A March test performs a fixed set of operations on every address in increasing a
 
 MBIST is inserted around memories, runs at functional speed, and reports pass or fail, sometimes with failing addresses for repair.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A chip passes scan tests but fails when software uses one memory. A fresher learns that scan did not test the RAM array. The March test in memory BIST is meant for that.
+
 ## Interview answer
 
 "MBIST generates March sequences on chip, compares results at speed, and can drive redundancy repair."

@@ -27,6 +27,12 @@ Wires are placed on real tracks following design rules for width and spacing. Th
 
 Check DRC and LVS, fix antenna violations with layer jumps or diodes, then extract parasitics and rerun timing, because real wires differ from estimates.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+Global routing looks acceptable, but detailed routing leaves many DRC errors in one corner. A fresher finds cells with crowded pins there and tries cell padding in placement.
+
 ## Interview answer
 
 "Global routing plans and balances resources, detailed routing builds legal geometry, and extraction then gives accurate timing."

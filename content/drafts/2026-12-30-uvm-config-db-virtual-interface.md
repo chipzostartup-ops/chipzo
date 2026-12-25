@@ -32,6 +32,12 @@ if (!uvm_config_db#(virtual bus_if)::get(this, "", "vif", vif))
 
 The type does not match exactly, the field name differs, or the path pattern does not cover the component. The `+UVM_CONFIG_DB_TRACE` plusarg shows every set and get.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A test dies at time zero with a null handle in the driver. The fresher finds that the set call used the name vif and the get call used v_if. The names must match exactly.
+
 ## Interview answer
 
 "The driver is a class, so it cannot reference a module signal directly. It uses a virtual interface handle passed through the config database."

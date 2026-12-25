@@ -27,6 +27,12 @@ The tree is real. You use `set_propagated_clock` so the tool calculates actual l
 
 Setup uncertainty usually includes jitter, because launch and capture happen on different edges. Hold is checked on the same edge, so cycle-to-cycle jitter largely does not apply and hold uncertainty is smaller.
 
+## Example scenario
+
+**This is an illustrative example, not a real person's story.**
+
+A fresher keeps the pre-CTS uncertainty value after clock tree synthesis. Skew is now counted twice, once in the propagated clock and again in the margin, so the team chases violations that are partly artificial.
+
 ## Interview answer
 
 "Pre-CTS uncertainty models skew plus jitter plus margin. Post-CTS, skew comes from the propagated clock, so uncertainty keeps only jitter and margin."
