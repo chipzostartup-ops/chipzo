@@ -58,8 +58,8 @@ def _footer(cfg: dict, conf: dict) -> str:
         '<hr style="border:none;border-top:1px solid #e4e7ec;margin:28px 0 14px">'
         '<p style="font-size:12px;line-height:1.6;color:#8a8f98;font-family:Inter,Arial,sans-serif">'
         f'{brand["name"]} &middot; {brand["tagline"]}<br>'
-        f'<a href="{site}" style="color:#0a8f6b">{site.replace("https://", "")}</a> &middot; '
-        f'<a href="{brand.get("telegram_url") or "https://t.me/chipzostartup"}" style="color:#0a8f6b">Telegram</a><br>'
+        f'<a href="{site}" style="color:#07549B">{site.replace("https://", "")}</a> &middot; '
+        f'<a href="{brand.get("telegram_url") or "https://t.me/chipzostartup"}" style="color:#07549B">Telegram</a><br>'
         f'You get this because you signed up on the blog. '
         f'<a href="mailto:{conf["from_address"]}?subject=unsubscribe" style="color:#8a8f98">Unsubscribe</a>'
         "</p>"
@@ -110,7 +110,13 @@ def send(email_file: str | Path, cfg: dict | None = None, dry_run: bool = False)
 
     text = Path(email_file).read_text(encoding="utf-8")
     subject, _preview, body = _split_subject(text)
-    html = md_to_simple_html(body) + _footer(cfg, conf)
+    # The weekly digest writes a designed .html next to its .md; other mail stays plain.
+    designed = Path(email_file).with_suffix(".html")
+    content = designed.read_text(encoding="utf-8") if designed.exists() else md_to_simple_html(body)
+    footer = _footer(cfg, conf)
+    if designed.exists():
+        footer = f'<div style="max-width:600px;margin:0 auto;padding:0 16px 24px;text-align:center">{footer}</div>'
+    html = content + footer
 
     if dry_run:
         print(f"DRY RUN: would send to {len(recipients)} subscriber(s) in {len(_batches(recipients, BATCH_SIZE))} batch(es)")
