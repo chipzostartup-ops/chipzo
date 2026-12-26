@@ -36,3 +36,8 @@ A chip passes scan tests but fails when software uses one memory. A fresher lear
 ## Interview answer
 
 "MBIST generates March sequences on chip, compares results at speed, and can drive redundancy repair."
+
+## Related reading
+
+- [DFT, Scan Chains and ATPG - What a Fresher Should Actually Know](https://chipzovlsi.blogspot.com/2026/12/dft-scan-chains-and-atpg-what-fresher.html)
+- [Stuck-At vs Transition Faults - What Scan Tests Actually Look For](https://chipzovlsi.blogspot.com/2026/12/stuck-at-vs-transition-faults-what-scan.html)

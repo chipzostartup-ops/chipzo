@@ -39,3 +39,8 @@ LEC fails on hundreds of points after test insertion. Instead of reading each on
 ## Interview answer
 
 "LEC formally proves that the netlist implements the same function as the RTL. It complements STA, which checks timing but not function."
+
+## Related reading
+
+- [UVM Sequence, Sequence Item, Sequencer and Driver - Who Talks to Whom](https://chipzovlsi.blogspot.com/2026/12/uvm-sequence-sequence-item-sequencer.html)
+- [Constrained Random Verification - Why Random Tests Find Bugs Directed Tests Never Will](https://chipzovlsi.blogspot.com/2026/12/constrained-random-verification-why.html)

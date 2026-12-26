@@ -40,3 +40,8 @@ A final year student builds a FIFO in Verilog and a sensor node on a microcontro
 ## Next step
 
 Spend two weeks on a Verilog FIFO and two weeks on a microcontroller sensor project, then compare which one you wanted to keep improving.
+
+## Related reading
+
+- [A VLSI Fresher Resume That Gets Interviews - What to Put and What to Cut](https://chipzovlsi.blogspot.com/2026/12/a-vlsi-fresher-resume-that-gets.html)
+- [How to Get a VLSI Job With No Experience — The Path That Actually Works](https://chipzovlsi.blogspot.com/2026/11/how-to-get-vlsi-job-with-no-experience.html)

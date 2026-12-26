@@ -39,3 +39,8 @@ A fresher sees -0.2 ns setup slack and starts editing RTL at random. A better fi
 ## Interview answer
 
 "For setup I subtract arrival from required, and for hold I subtract required from arrival. Positive means met. Frequency fixes setup but does not fix hold."
+
+## Related reading
+
+- [Hold Time Violations - Why Frequency Cannot Save You and How to Actually Fix Them](https://chipzovlsi.blogspot.com/2026/12/hold-time-violations-why-frequency.html)
+- [SDC Constraints - The Five Commands That Tell the Tools What Your Chip Must Do](https://chipzovlsi.blogspot.com/2026/12/sdc-constraints-five-commands-that-tell.html)

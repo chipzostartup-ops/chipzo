@@ -54,3 +54,8 @@ A team's calculator passes simulation, but on the board one key press enters the
 "I make the testbench self-checking, drive realistic and awkward input timing, test small blocks completely before integrating, and plan how to observe the hardware."
 
 Source: [A College Student's Response to the FPGA Design Process, ZipCPU](https://zipcpu.com/blog/2017/06/10/lost-college-student.html). Chipzo is not affiliated with the author.
+
+## Related reading
+
+- [UVM Phases - The Order Everything Actually Runs In](https://chipzovlsi.blogspot.com/2026/12/uvm-phases-order-everything-actually.html)
+- [UVM Sequence, Sequence Item, Sequencer and Driver - Who Talks to Whom](https://chipzovlsi.blogspot.com/2026/12/uvm-sequence-sequence-item-sequencer.html)

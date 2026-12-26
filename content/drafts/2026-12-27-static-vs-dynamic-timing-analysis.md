@@ -38,3 +38,8 @@ A fresher runs simulation, sees every test pass and calls the block done. STA th
 ## Interview answer
 
 "STA is vectorless and exhaustive over constrained paths, so it is used for timing sign-off. Dynamic simulation is vector dependent and is used to sanity check reset, initialization and asynchronous behaviour."
+
+## Related reading
+
+- [Setup Time vs Hold Time — The Difference That Decides Your Interview](https://chipzovlsi.blogspot.com/2026/11/setup-time-vs-hold-time-difference-that.html)
+- [Setup Time Violations - Seven Fixes in the Order You Should Try Them](https://chipzovlsi.blogspot.com/2026/12/setup-time-violations-seven-fixes-in.html)

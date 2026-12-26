@@ -36,3 +36,8 @@ A fresher writes a sensitivity list by hand and forgets one signal. Simulation a
 ## Interview answer
 
 "These keywords declare design intent, so lint and synthesis can flag latches or wrong sensitivity. always_comb also evaluates at time zero, unlike always @(*)."
+
+## Related reading
+
+- [Seven Verilog Coding Mistakes That Compile Fine and Fail in Hardware](https://chipzovlsi.blogspot.com/2026/12/seven-verilog-coding-mistakes-that.html)
+- [Latch vs Flip-Flop — Why "A Latch Is Just a Bad Flip-Flop" Fails Interviews](https://chipzovlsi.blogspot.com/2026/11/latch-vs-flip-flop-why-latch-is-just.html)

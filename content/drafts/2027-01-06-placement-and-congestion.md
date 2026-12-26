@@ -39,3 +39,8 @@ A fresher sees heavy congestion between two macros and keeps rerunning the route
 ## Interview answer
 
 "I check the congestion map after placement, find the cause, and fix it with floorplan changes, blockages, padding or RTL restructuring."
+
+## Related reading
+
+- [DRC, LVS and ERC - The Physical Verification Checks Between You and Tapeout](https://chipzovlsi.blogspot.com/2026/12/drc-lvs-and-erc-physical-verification.html)
+- [The ASIC Design Flow — And Which Stage Owns Timing Closure](https://chipzovlsi.blogspot.com/2026/11/the-asic-design-flow-and-which-stage.html)

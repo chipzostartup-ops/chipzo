@@ -36,3 +36,8 @@ A new board does not boot and the fault could be a solder joint. Using boundary 
 ## Interview answer
 
 "JTAG gives serial access through a TAP controller. Boundary scan uses it to test board interconnect and it is also used for debug and programming."
+
+## Related reading
+
+- [Stuck-At vs Transition Faults - What Scan Tests Actually Look For](https://chipzovlsi.blogspot.com/2026/12/stuck-at-vs-transition-faults-what-scan.html)
+- [DFT, Scan Chains and ATPG - What a Fresher Should Actually Know](https://chipzovlsi.blogspot.com/2026/12/dft-scan-chains-and-atpg-what-fresher.html)

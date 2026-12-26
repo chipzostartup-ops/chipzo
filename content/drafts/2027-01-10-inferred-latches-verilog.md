@@ -51,3 +51,8 @@ A decoder works in most tests but holds a stale value for one select code. The f
 ## Interview answer
 
 "A latch is inferred when not all paths assign the output. I give defaults, complete the case statement and use `always_comb`."
+
+## Related reading
+
+- [RTL Design vs Verification — How to Pick the Right Side](https://chipzovlsi.blogspot.com/2026/11/rtl-design-vs-verification-how-to-pick.html)
+- [Blocking vs Non-Blocking in Verilog - The Race You Create Yourself](https://chipzovlsi.blogspot.com/2026/12/blocking-vs-non-blocking-in-verilog.html)

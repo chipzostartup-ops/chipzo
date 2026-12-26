@@ -41,3 +41,8 @@ A fresher is happy that the timing report is clean. A colleague runs check_timin
 ## Interview answer
 
 "Start points are input ports and register clock pins, end points are output ports and register data pins. Combining them gives the four path types."
+
+## Related reading
+
+- [SDC Constraints - The Five Commands That Tell the Tools What Your Chip Must Do](https://chipzovlsi.blogspot.com/2026/12/sdc-constraints-five-commands-that-tell.html)
+- [Multicycle Path vs False Path - The Exceptions That Can Hide a Real Bug](https://chipzovlsi.blogspot.com/2026/12/multicycle-path-vs-false-path.html)

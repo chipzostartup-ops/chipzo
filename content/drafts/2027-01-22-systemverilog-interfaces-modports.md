@@ -42,3 +42,8 @@ A protocol gains a new signal late in a project. One team edits many port lists 
 ## Interview answer
 
 "An interface bundles signals and protocol behaviour. Modports set direction from each side, and clocking blocks avoid testbench races."
+
+## Related reading
+
+- [SystemVerilog Assertions - Immediate vs Concurrent in Plain English](https://chipzovlsi.blogspot.com/2026/12/systemverilog-assertions-immediate-vs.html)
+- [UVM Phases - The Order Everything Actually Runs In](https://chipzovlsi.blogspot.com/2026/12/uvm-phases-order-everything-actually.html)

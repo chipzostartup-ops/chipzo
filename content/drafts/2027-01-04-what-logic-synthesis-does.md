@@ -38,3 +38,8 @@ A fresher runs synthesis without a clock constraint and is pleased with the smal
 ## Interview answer
 
 "Synthesis takes RTL, libraries and SDC, then translates, optimises and maps to gates. I check warnings, timing, area and equivalence."
+
+## Related reading
+
+- [Seven Verilog Coding Mistakes That Compile Fine and Fail in Hardware](https://chipzovlsi.blogspot.com/2026/12/seven-verilog-coding-mistakes-that.html)
+- [Latch vs Flip-Flop — Why "A Latch Is Just a Bad Flip-Flop" Fails Interviews](https://chipzovlsi.blogspot.com/2026/11/latch-vs-flip-flop-why-latch-is-just.html)

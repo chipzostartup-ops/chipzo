@@ -36,3 +36,8 @@ A regression reports zero errors for a week. A fresher then adds a comparison co
 ## Interview answer
 
 "I predict from the input monitor, compare with the output monitor, match by order or ID, and check for leftovers and zero comparisons."
+
+## Related reading
+
+- [Constrained Random Verification - Why Random Tests Find Bugs Directed Tests Never Will](https://chipzovlsi.blogspot.com/2026/12/constrained-random-verification-why.html)
+- [Functional Coverage vs Code Coverage](https://chipzovlsi.blogspot.com/2026/12/functional-coverage-vs-code-coverage.html)

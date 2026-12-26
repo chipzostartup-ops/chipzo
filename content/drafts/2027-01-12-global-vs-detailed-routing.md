@@ -36,3 +36,8 @@ Global routing looks acceptable, but detailed routing leaves many DRC errors in 
 ## Interview answer
 
 "Global routing plans and balances resources, detailed routing builds legal geometry, and extraction then gives accurate timing."
+
+## Related reading
+
+- [The ASIC Design Flow — And Which Stage Owns Timing Closure](https://chipzovlsi.blogspot.com/2026/11/the-asic-design-flow-and-which-stage.html)
+- [The Physical Design Flow - From Netlist to GDS in Nine Steps](https://chipzovlsi.blogspot.com/2026/12/the-physical-design-flow-from-netlist.html)

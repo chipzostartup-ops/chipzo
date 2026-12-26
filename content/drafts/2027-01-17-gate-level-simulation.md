@@ -36,3 +36,8 @@ RTL tests pass, but the netlist simulation shows unknown values after reset. A f
 ## Interview answer
 
 "STA covers timing and LEC covers function, but GLS checks initialization, X behaviour and sequences that depend on both."
+
+## Related reading
+
+- [Functional Coverage vs Code Coverage](https://chipzovlsi.blogspot.com/2026/12/functional-coverage-vs-code-coverage.html)
+- [SystemVerilog Assertions - Immediate vs Concurrent in Plain English](https://chipzovlsi.blogspot.com/2026/12/systemverilog-assertions-immediate-vs.html)

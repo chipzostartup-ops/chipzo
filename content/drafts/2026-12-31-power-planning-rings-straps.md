@@ -36,3 +36,8 @@ The IR drop map shows a red area in the middle of the core. A fresher sees that 
 ## Interview answer
 
 "I size rings and straps from the current estimate, verify IR drop and electromigration, and balance that against routing resources."
+
+## Related reading
+
+- [The Physical Design Flow - From Netlist to GDS in Nine Steps](https://chipzovlsi.blogspot.com/2026/12/the-physical-design-flow-from-netlist.html)
+- [Floorplanning - Aspect Ratio, Pin Placement and the Decisions You Cannot Undo](https://chipzovlsi.blogspot.com/2026/12/floorplanning-aspect-ratio-pin.html)

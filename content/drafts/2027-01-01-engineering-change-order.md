@@ -36,3 +36,8 @@ Close to tapeout a fresher fixes a setup path by upsizing a cell and checks only
 ## Interview answer
 
 "An ECO is a targeted late change. I keep it minimal, then rerun LEC, STA and physical checks."
+
+## Related reading
+
+- [Floorplanning - Aspect Ratio, Pin Placement and the Decisions You Cannot Undo](https://chipzovlsi.blogspot.com/2026/12/floorplanning-aspect-ratio-pin.html)
+- [Clock Tree Synthesis - Where Skew Budgets Actually Break](https://chipzovlsi.blogspot.com/2026/12/clock-tree-synthesis-where-skew-budgets.html)

@@ -36,3 +36,8 @@ In a latch based pipeline, stage one needs a little more than its window and bor
 ## Interview answer
 
 "Time borrowing lets data arrive while the latch is transparent. The borrowed time comes out of the next stage, so the pipeline as a whole must still meet timing."
+
+## Related reading
+
+- [Setup Time Violations - Seven Fixes in the Order You Should Try Them](https://chipzovlsi.blogspot.com/2026/12/setup-time-violations-seven-fixes-in.html)
+- [Hold Time Violations - Why Frequency Cannot Save You and How to Actually Fix Them](https://chipzovlsi.blogspot.com/2026/12/hold-time-violations-why-frequency.html)

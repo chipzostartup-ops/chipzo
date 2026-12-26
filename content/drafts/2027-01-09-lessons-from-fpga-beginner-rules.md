@@ -58,3 +58,8 @@ Build a counter that steps once per button press, on a single clock. Write a tes
 "I keep one clock where possible, synchronize external inputs, simulate each block with its own test, and plan debug visibility before going to hardware."
 
 Source: [Dan Gisselquist, Rules for new FPGA designers](https://zipcpu.com/blog/2017/08/21/rules-for-newbies.html). Chipzo is not affiliated with the author.
+
+## Related reading
+
+- [Latch vs Flip-Flop — Why "A Latch Is Just a Bad Flip-Flop" Fails Interviews](https://chipzovlsi.blogspot.com/2026/11/latch-vs-flip-flop-why-latch-is-just.html)
+- [RTL Design vs Verification — How to Pick the Right Side](https://chipzovlsi.blogspot.com/2026/11/rtl-design-vs-verification-how-to-pick.html)

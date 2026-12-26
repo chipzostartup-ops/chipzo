@@ -36,3 +36,8 @@ A fresher keeps the pre-CTS uncertainty value after clock tree synthesis. Skew i
 ## Interview answer
 
 "Pre-CTS uncertainty models skew plus jitter plus margin. Post-CTS, skew comes from the propagated clock, so uncertainty keeps only jitter and margin."
+
+## Related reading
+
+- [Multicycle Path vs False Path - The Exceptions That Can Hide a Real Bug](https://chipzovlsi.blogspot.com/2026/12/multicycle-path-vs-false-path.html)
+- [WNS, TNS and What a Timing Report Hides](https://chipzovlsi.blogspot.com/2026/12/wns-tns-and-what-timing-report-hides.html)

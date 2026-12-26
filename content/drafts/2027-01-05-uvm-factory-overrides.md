@@ -47,3 +47,8 @@ A fresher writes an error injecting driver and overrides the normal one, but no 
 ## Interview answer
 
 "The factory lets a test replace a type with a subclass without touching the environment, as long as objects are built with type_id::create."
+
+## Related reading
+
+- [UVM Sequence, Sequence Item, Sequencer and Driver - Who Talks to Whom](https://chipzovlsi.blogspot.com/2026/12/uvm-sequence-sequence-item-sequencer.html)
+- [Constrained Random Verification - Why Random Tests Find Bugs Directed Tests Never Will](https://chipzovlsi.blogspot.com/2026/12/constrained-random-verification-why.html)

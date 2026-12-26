@@ -45,3 +45,8 @@ A design has two clocks and one synchronized reset shared by both. A fresher is 
 ## Interview answer
 
 "I assert asynchronously so reset works without a clock, and deassert synchronously so recovery and removal are met. I use one synchronizer per clock domain."
+
+## Related reading
+
+- [Clock Domain Crossing — The 4 Techniques Interviewers Actually Test](https://chipzovlsi.blogspot.com/2026/11/clock-domain-crossing-4-techniques.html)
+- [Metastability - Why One Flip-Flop Is Never Enough](https://chipzovlsi.blogspot.com/2026/12/metastability-why-one-flip-flop-is.html)

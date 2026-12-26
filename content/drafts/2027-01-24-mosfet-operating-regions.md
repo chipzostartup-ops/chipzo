@@ -38,3 +38,8 @@ In an interview a fresher is given Vgs of 1.0 V, Vth of 0.4 V and Vds of 0.3 V. 
 ## Interview answer
 
 "I compare Vgs with Vth to see if the device is on, then Vds with Vgs minus Vth to separate linear from saturation."
+
+## Related reading
+
+- [Dynamic vs Leakage Power - Where the Watts Actually Go](https://chipzovlsi.blogspot.com/2026/12/dynamic-vs-leakage-power-where-watts.html)
+- [What Is a Standard Cell and Why Every Chip Is Built From a Library of Them](https://chipzovlsi.blogspot.com/2026/12/what-is-standard-cell-and-why-every.html)

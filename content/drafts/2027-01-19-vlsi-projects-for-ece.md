@@ -40,3 +40,8 @@ Two freshers both list a FIFO project. One can only say that it works. The other
 ## Interview answer
 
 "Describe the problem, your design choice, how you verified it, and a bug you fixed. Numbers from your own runs make it credible."
+
+## Related reading
+
+- [A 30-Day VLSI Interview Plan - Four Weeks, One Topic Block at a Time](https://chipzovlsi.blogspot.com/2026/12/a-30-day-vlsi-interview-plan-four-weeks.html)
+- [A VLSI Fresher Resume That Gets Interviews - What to Put and What to Cut](https://chipzovlsi.blogspot.com/2026/12/a-vlsi-fresher-resume-that-gets.html)

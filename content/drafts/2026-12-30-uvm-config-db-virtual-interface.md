@@ -41,3 +41,8 @@ A test dies at time zero with a null handle in the driver. The fresher finds tha
 ## Interview answer
 
 "The driver is a class, so it cannot reference a module signal directly. It uses a virtual interface handle passed through the config database."
+
+## Related reading
+
+- [UVM Phases - The Order Everything Actually Runs In](https://chipzovlsi.blogspot.com/2026/12/uvm-phases-order-everything-actually.html)
+- [UVM Sequence, Sequence Item, Sequencer and Driver - Who Talks to Whom](https://chipzovlsi.blogspot.com/2026/12/uvm-sequence-sequence-item-sequencer.html)

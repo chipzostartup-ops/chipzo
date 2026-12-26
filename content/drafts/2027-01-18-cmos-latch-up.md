@@ -39,3 +39,8 @@ A fresher asks why the layout has small tap cells that do no logic. Removing the
 ## Interview answer
 
 "Latch-up is the parasitic thyristor turning on and shorting the rails. We prevent it by lowering well and substrate resistance with taps and by using guard rings."
+
+## Related reading
+
+- [The CMOS Inverter - Every Digital Circuit Is Built From This One Idea](https://chipzovlsi.blogspot.com/2026/12/the-cmos-inverter-every-digital-circuit.html)
+- [Dynamic vs Leakage Power - Where the Watts Actually Go](https://chipzovlsi.blogspot.com/2026/12/dynamic-vs-leakage-power-where-watts.html)

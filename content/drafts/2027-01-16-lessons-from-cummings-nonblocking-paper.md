@@ -62,3 +62,8 @@ Write the two stage shift register both ways, simulate both, and explain the wav
 "I use nonblocking for sequential logic and blocking for combinational logic, never mix them in one block, and drive each variable from one block, so simulation matches the hardware."
 
 Source: [Clifford E. Cummings, Nonblocking Assignments in Verilog Synthesis, SNUG 2000](https://rfsoc.mit.edu/6S965/_static/F24/lectures/CummingsSNUG2000SJ_NBA.pdf) (copy hosted on an MIT course page). Chipzo is not affiliated with the author.
+
+## Related reading
+
+- [Blocking vs Non-Blocking in Verilog - The Race You Create Yourself](https://chipzovlsi.blogspot.com/2026/12/blocking-vs-non-blocking-in-verilog.html)
+- [Seven Verilog Coding Mistakes That Compile Fine and Fail in Hardware](https://chipzovlsi.blogspot.com/2026/12/seven-verilog-coding-mistakes-that.html)

@@ -34,3 +34,8 @@ A fresher picks one-hot for an FPGA design with 20 states and reaches timing eas
 ## Interview answer
 
 "Binary for small area, one-hot for speed and simple decode, Gray for low switching in sequential flows. I also handle illegal states."
+
+## Related reading
+
+- [Blocking vs Non-Blocking in Verilog - The Race You Create Yourself](https://chipzovlsi.blogspot.com/2026/12/blocking-vs-non-blocking-in-verilog.html)
+- [Seven Verilog Coding Mistakes That Compile Fine and Fail in Hardware](https://chipzovlsi.blogspot.com/2026/12/seven-verilog-coding-mistakes-that.html)

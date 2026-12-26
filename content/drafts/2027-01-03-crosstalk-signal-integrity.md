@@ -39,3 +39,8 @@ Timing passes without coupling analysis and fails once it is enabled. A fresher 
 ## Interview answer
 
 "Crosstalk is coupling between an aggressor and a victim. It changes delay when both switch and causes glitches when the victim is quiet. I fix it with spacing, shielding, buffering and layer changes."
+
+## Related reading
+
+- [IR Drop and Electromigration - The Power Problems That Show Up After Timing Closes](https://chipzovlsi.blogspot.com/2026/12/ir-drop-and-electromigration-power.html)
+- [DRC, LVS and ERC - The Physical Verification Checks Between You and Tapeout](https://chipzovlsi.blogspot.com/2026/12/drc-lvs-and-erc-physical-verification.html)

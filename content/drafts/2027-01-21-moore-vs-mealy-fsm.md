@@ -38,3 +38,8 @@ A fresher converts a Moore detector to Mealy to save one cycle. The output now c
 ## Interview answer
 
 "Moore output is a function of state, Mealy of state and input. I pick Mealy for fewer states and faster response, and Moore or a registered output for clean timing."
+
+## Related reading
+
+- [Latch vs Flip-Flop — Why "A Latch Is Just a Bad Flip-Flop" Fails Interviews](https://chipzovlsi.blogspot.com/2026/11/latch-vs-flip-flop-why-latch-is-just.html)
+- [RTL Design vs Verification — How to Pick the Right Side](https://chipzovlsi.blogspot.com/2026/11/rtl-design-vs-verification-how-to-pick.html)

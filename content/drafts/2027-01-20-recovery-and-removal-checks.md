@@ -38,3 +38,8 @@ A board powers up correctly most of the time but now and then starts in a strang
 ## Interview answer
 
 "Recovery and removal are the setup and hold equivalents for asynchronous controls. They protect the deassertion edge, which is why we synchronize reset release."
+
+## Related reading
+
+- [WNS, TNS and What a Timing Report Hides](https://chipzovlsi.blogspot.com/2026/12/wns-tns-and-what-timing-report-hides.html)
+- [OCV, AOCV and POCV - Why Timing Analysis Adds Pessimism on Purpose](https://chipzovlsi.blogspot.com/2026/12/ocv-aocv-and-pocv-why-timing-analysis.html)

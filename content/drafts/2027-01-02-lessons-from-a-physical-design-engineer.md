@@ -86,3 +86,8 @@ A fresher is asked how to fix a setup violation and answers "upsize the cell". T
 Pick three questions today. Answer them aloud, check your answers against a textbook or tool documentation, and write down what you missed.
 
 Source for the introduction and topic grouping: [Gautam, About Me - Physical Design Interview Guide](https://physical-design-interview-guide.github.io/about/). Chipzo is not affiliated with the author.
+
+## Related reading
+
+- [Clock Tree Synthesis - Where Skew Budgets Actually Break](https://chipzovlsi.blogspot.com/2026/12/clock-tree-synthesis-where-skew-budgets.html)
+- [IR Drop and Electromigration - The Power Problems That Show Up After Timing Closes](https://chipzovlsi.blogspot.com/2026/12/ir-drop-and-electromigration-power.html)

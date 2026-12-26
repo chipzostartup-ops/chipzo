@@ -40,3 +40,8 @@ A fresher puts two flip-flops on each bit of an 8-bit bus. Simulation passes, bu
 ## Interview answer
 
 "For a multi-bit bus I hold the data stable and synchronize a request and acknowledge. For high throughput I use an async FIFO instead."
+
+## Related reading
+
+- [Metastability - Why One Flip-Flop Is Never Enough](https://chipzovlsi.blogspot.com/2026/12/metastability-why-one-flip-flop-is.html)
+- [Asynchronous FIFO - Why the Pointers Are Gray Coded and How Full and Empty Work](https://chipzovlsi.blogspot.com/2026/12/asynchronous-fifo-why-pointers-are-gray.html)
