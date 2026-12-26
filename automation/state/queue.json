@@ -3674,10 +3674,10 @@
       "platform": "email",
       "file": "content/out/_digest/2026-12-28.md",
       "scheduled_at": "2026-12-28T10:00:00+05:30",
-      "status": "skipped",
+      "status": "pending",
       "manual": false,
       "attempts": 0,
-      "last_error": "blogger only",
+      "last_error": "",
       "sent_at": ""
     },
     {
@@ -4727,10 +4727,10 @@
       "platform": "email",
       "file": "content/out/_digest/2027-01-04.md",
       "scheduled_at": "2027-01-04T10:00:00+05:30",
-      "status": "skipped",
+      "status": "pending",
       "manual": false,
       "attempts": 0,
-      "last_error": "blogger only",
+      "last_error": "",
       "sent_at": ""
     },
     {
