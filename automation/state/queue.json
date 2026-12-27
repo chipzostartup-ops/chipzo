@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T22:18:43+00:00",
+  "updated_at": "2026-12-27T09:18:09+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -3518,11 +3518,11 @@
       "platform": "blog",
       "file": "content/out/static-vs-dynamic-timing-analysis/blog.html",
       "scheduled_at": "2026-12-27T08:30:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-27T09:18:09+00:00"
     },
     {
       "id": "static-vs-dynamic-timing-analysis:linkedin",
