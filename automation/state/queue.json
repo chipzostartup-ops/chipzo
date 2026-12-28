@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T22:36:13+00:00",
+  "updated_at": "2026-12-28T10:13:41+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -3661,11 +3661,11 @@
       "platform": "blog",
       "file": "content/out/time-borrowing-latches/blog.html",
       "scheduled_at": "2026-12-28T08:30:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-28T10:13:41+00:00"
     },
     {
       "id": "digest:2026-12-28",
