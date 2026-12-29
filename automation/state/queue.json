@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T21:03:01+00:00",
+  "updated_at": "2026-12-29T09:55:07+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -3668,19 +3668,6 @@
       "sent_at": "2026-12-28T10:13:41+00:00"
     },
     {
-      "id": "digest:2026-12-28",
-      "slug": "_digest",
-      "title": "Weekly digest - 2 article(s)",
-      "platform": "email",
-      "file": "content/out/_digest/2026-12-28.md",
-      "scheduled_at": "2026-12-28T10:00:00+05:30",
-      "status": "pending",
-      "manual": false,
-      "attempts": 0,
-      "last_error": "",
-      "sent_at": ""
-    },
-    {
       "id": "time-borrowing-latches:linkedin",
       "slug": "time-borrowing-latches",
       "title": "Time Borrowing - How Latches Let a Slow Stage Use the Next Stage's Time",
@@ -3817,11 +3804,11 @@
       "platform": "blog",
       "file": "content/out/fsm-state-encoding/blog.html",
       "scheduled_at": "2026-12-29T08:30:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-29T09:55:07+00:00"
     },
     {
       "id": "fsm-state-encoding:linkedin",
