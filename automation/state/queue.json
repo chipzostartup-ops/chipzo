@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T23:53:08+00:00",
+  "updated_at": "2026-12-30T09:45:27+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -3921,11 +3921,11 @@
       "platform": "blog",
       "file": "content/out/uvm-config-db-virtual-interface/blog.html",
       "scheduled_at": "2026-12-30T08:30:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-30T09:45:27+00:00"
     },
     {
       "id": "uvm-config-db-virtual-interface:linkedin",
