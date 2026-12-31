@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:54:57+00:00",
+  "updated_at": "2026-12-31T09:46:18+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -4064,11 +4064,11 @@
       "platform": "blog",
       "file": "content/out/power-planning-rings-straps/blog.html",
       "scheduled_at": "2026-12-31T08:30:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2026-12-31T09:46:18+00:00"
     },
     {
       "id": "power-planning-rings-straps:linkedin",
