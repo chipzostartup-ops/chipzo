@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T23:59:38+00:00",
+  "updated_at": "2027-01-02T09:30:28+00:00",
   "items": [
     {
       "id": "setup-time-vs-hold-time:blog",
@@ -4324,11 +4324,11 @@
       "platform": "blog",
       "file": "content/out/slack-arrival-required-time/blog.html",
       "scheduled_at": "2027-01-02T08:30:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2027-01-02T09:30:28+00:00"
     },
     {
       "id": "lessons-from-a-physical-design-engineer:linkedin",
@@ -4428,11 +4428,11 @@
       "platform": "blog",
       "file": "content/out/lessons-from-a-physical-design-engineer/blog.html",
       "scheduled_at": "2027-01-02T16:30:00+05:30",
-      "status": "pending",
+      "status": "sent",
       "manual": false,
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
-      "sent_at": ""
+      "sent_at": "2027-01-02T09:30:28+00:00"
     },
     {
       "id": "lessons-from-a-physical-design-engineer:telegram",
